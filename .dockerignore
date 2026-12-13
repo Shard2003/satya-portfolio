@@ -1,6 +1,0 @@
-*
-!dist/
-!dist/**
-!k8s/
-k8s/*
-!k8s/nginx.conf
