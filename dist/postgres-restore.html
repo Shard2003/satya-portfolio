@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostgreSQL restore rehearsal | Satya Narayan Maheshwari</title>
+<meta name="description" content="Work out whether a backup can actually be restored before a one-hour recovery deadline."><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icons/satya.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff" href="fonts/display.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/body.woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="guides.css">
+<script src="portfolio.js" defer></script>
+<script src="labs/postgres-restore.js" defer></script>
+<script src="simulator.js" defer></script>
+</head>
+<body class="page-postgres-restore"><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap nav-wrap"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a>
+<nav class="navigation" aria-label="Main" id="navigation"><a href="home.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="tools.html">Tools</a><a href="experience.html">Experience</a><a href="training.html">Training</a><a href="certifications.html">Certifications</a></nav>
+<div class="nav-actions"><a class="btn dark connect" href="connect.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#MessageSquare"></use></svg> Let’s connect</a><button class="menu iconbutton" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Menu"></use></svg><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#X"></use></svg></button></div></div></header>
+<main id="main"><section class="wrap project-detail"><div class="crumb"><a href="projects.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Layers"></use></svg> Projects</a><span>/</span>Interactive lab</div><div class="detail-title"><div><h1 class="page-title">PostgreSQL restore rehearsal<span>.</span></h1><p class="deck">Restore a base backup, replay archived write-ahead logs and leave ten minutes for validation. Find the slowest part of the recovery.</p></div><div class="flow-logos"><ul class="toolset"><li><a class="tool-link tool-name" href="tool-postgresql.html" title="PostgreSQL guide" aria-label="Learn about PostgreSQL" data-label="PostgreSQL"><img src="tech/postgresql.webp" width="130" height="130" alt=""><span>PostgreSQL</span></a></li><li><a class="tool-link tool-name" href="tool-linux.html" title="Linux guide" aria-label="Learn about Linux" data-label="Linux"><img src="tech/linux.webp" width="130" height="130" alt=""><span>Linux</span></a></li><li><a class="tool-link tool-name" href="tool-aws.html" title="AWS guide" aria-label="Learn about AWS" data-label="AWS"><img src="tech/aws.webp" width="130" height="130" alt=""><span>AWS</span></a></li></ul></div></div>
+ <div class="workbench"><section class="parameters"><div class="control-head"><h2>Scenario inputs</h2><button id="reset-model" aria-label="Reset inputs" title="Reset inputs" class="iconbutton"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#RotateCcw"></use></svg></button></div>
+ <div class="presets"><button aria-pressed="true" id="incident">Incident</button><button aria-pressed="false" id="recovery">Recovery</button></div>
+ <div class="control"><div class="slider-row"><label for="slide-base">Base backup · GiB</label>
+  <input id="value-base" type="number" required min="10" max="1000" step="10" value="240" aria-label="Base backup · GiB exact value"></div>
+  <input type="range" min="10" max="1000" step="10" value="240" id="slide-base" data-name="base"></div><div class="control"><div class="slider-row"><label for="slide-speed">Restore rate · MiB/s</label>
+  <input id="value-speed" type="number" required min="10" max="500" step="10" value="80" aria-label="Restore rate · MiB/s exact value"></div>
+  <input type="range" min="10" max="500" step="10" value="80" id="slide-speed" data-name="speed"></div><div class="control"><div class="slider-row"><label for="slide-wal">WAL archive · GiB</label>
+  <input id="value-wal" type="number" required min="0" max="200" step="5" value="30" aria-label="WAL archive · GiB exact value"></div>
+  <input type="range" min="0" max="200" step="5" value="30" id="slide-wal" data-name="wal"></div><div class="control"><div class="slider-row"><label for="slide-replay">Replay rate · MiB/s</label>
+  <input id="value-replay" type="number" required min="5" max="200" step="5" value="30" aria-label="Replay rate · MiB/s exact value"></div>
+  <input type="range" min="5" max="200" step="5" value="30" id="slide-replay" data-name="replay"></div><p id="input-error" role="alert" hidden></p></section>
+ <section class="dashboard" aria-label="Simulation output"><div class="flow-labels">Base backup · WAL replay · Verification</div>
+ <div id="diagnosis" aria-live="polite" aria-atomic="true"></div><div id="metrics"></div><div id="charts"></div>
+ <button class="text-link" id="save-report"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#FileText"></use></svg> Export result (JSON)</button></section></div>
+ <div class="model-info"><div><h2>How it works</h2><ol id="reasoning"></ol><p>The stages are sequential. Rates include storage and network overhead. All archives are assumed complete and readable. Timing alone cannot verify recoverability or data integrity.</p>
+ <a class="text-link" href="https://www.postgresql.org/docs/current/continuous-archiving.html" target="_blank" rel="noopener noreferrer"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> PostgreSQL · Continuous archiving and recovery</a></div>
+ <aside class="source"><h3><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Run locally</h3>
+ <p>Unzip the project and open its folder. Use Node.js 18 or later to run the sample and its tests.</p>
+ <pre><code>node run.cjs incident.json
+node test.cjs</code></pre>
+ <a class="btn primary" href="labs/postgres-restore.zip" download><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#FolderCode"></use></svg> Download code (.zip)</a>
+ <p class="fine">Offline simulation with sample data. No cloud credentials required.</p></aside></div><section class="walkthrough" id="walkthrough"><div class="section-heading"><h2>Project walkthrough<span>.</span></h2></div>
+ <div class="case-layout"><div class="case-notes"><h3>Why it matters</h3><p>A successful backup job confirms that files were written. A restore rehearsal checks whether those files, archived logs and available throughput can meet a recovery deadline.</p>
+ <h3>Compare the presets</h3><p>The 240 GiB base backup takes 51.2 minutes at 80 MiB/s. Log replay and verification bring the total to about 78.3 minutes. Doubling copy throughput lowers the total to about 52.7 minutes.</p><h3>What to verify</h3><p>Practice on a separate recovery instance. Check the intended recovery point, compare known rows and run an application read. Record actual times for the next rehearsal.</p></div>
+ <aside class="case-sample"><div class="sample-box"><div class="sample-top"><span><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> SQL example</span><button type="button" class="copy-code" aria-label="Copy example"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Copy"></use></svg> <span>Copy</span></button></div><pre><code>SELECT pg_is_in_recovery(), pg_last_wal_replay_lsn();</code></pre><span class="copy-feedback" role="status"></span></div><p class="fine">Illustrative example. Use the paths, resource names and context from your own test environment.</p>
+ <h3>Explore the tools</h3><div class="chips"><a class="tool-link chip" href="tool-postgresql.html" title="PostgreSQL guide" aria-label="Learn about PostgreSQL" data-label="PostgreSQL"><img src="tech/postgresql.webp" width="130" height="130" alt=""><span>PostgreSQL</span></a><a class="tool-link chip" href="tool-linux.html" title="Linux guide" aria-label="Learn about Linux" data-label="Linux"><img src="tech/linux.webp" width="130" height="130" alt=""><span>Linux</span></a><a class="tool-link chip" href="tool-aws.html" title="AWS guide" aria-label="Learn about AWS" data-label="AWS"><img src="tech/aws.webp" width="130" height="130" alt=""><span>AWS</span></a></div></aside></div></section><div class="under-links"><a class="btn light" href="projects.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Layers"></use></svg> All projects</a><a class="next-project" href="jenkins-parallel.html"><span>Next project</span><strong>Jenkins test scheduling</strong></a></div></section></main>
+<footer class="wrap footer"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a><p>© <span id="year">2026</span> Satya Narayan Maheshwari</p><a href="connect.html">Let’s connect</a></footer>
+</body></html>

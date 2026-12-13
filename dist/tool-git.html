@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git guide | Satya Narayan Maheshwari</title>
+<meta name="description" content="Tracks file changes and lets teams compare versions of their work."><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icons/satya.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff" href="fonts/display.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/body.woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="guides.css">
+<script src="portfolio.js" defer></script>
+</head>
+<body class="page-tool-git"><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap nav-wrap"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a>
+<nav class="navigation" aria-label="Main" id="navigation"><a href="home.html">Home</a><a href="projects.html">Projects</a><a href="tools.html" aria-current="page">Tools</a><a href="experience.html">Experience</a><a href="training.html">Training</a><a href="certifications.html">Certifications</a></nav>
+<div class="nav-actions"><a class="btn dark connect" href="connect.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#MessageSquare"></use></svg> Let’s connect</a><button class="menu iconbutton" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Menu"></use></svg><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#X"></use></svg></button></div></div></header>
+<main id="main"><section class="guide-head"><div class="wrap guide-head-grid">
+ <div><div class="crumb"><a href="tools.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> All tools</a><span>/</span>Collaboration</div>
+ <h1 class="page-title">Git<span>.</span></h1><p class="deck">Tracks file changes and lets teams compare versions of their work.</p>
+ <div class="inline-actions"><a class="btn primary" href="gitops-fleet.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> Try the lab</a><a class="btn light" href="https://git-scm.com/docs/git-diff" target="_blank" rel="noopener noreferrer"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> Official docs</a></div></div>
+ <div class="guide-graphic"><a class="icon-stage" href="#example" aria-label="See the Git example"><img src="tech/git.webp" width="130" height="130" alt="Git"></a><div class="mini-flow"><span>Working tree</span><span>Staging area</span><span>Commit</span></div></div>
+ </div></section>
+ <section class="wrap guide-read"><div class="where">
+ <article><h2>What it does<span>.</span></h2><p>Git stores snapshots called commits. Branches let people work on separate changes, and a diff shows how two versions of a file differ.</p></article>
+ <article><h2>Why it matters<span>.</span></h2><p>In a GitOps workflow, a configuration change can alter a running service. A small, clear diff helps the reviewer catch an unexpected image tag or a changed replica count.</p></article></div>
+ <div class="case-layout example-layout" id="example"><div class="case-notes"><div class="eyebrow"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Practical example</div><h2>Review exactly what will be committed</h2><p>After staging the files in a local repository, check which changes are ready for the next commit.</p></div>
+ <div class="guide-snippet"><div class="sample-box"><div class="sample-top"><span><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Command</span><button type="button" class="copy-code" aria-label="Copy example"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Copy"></use></svg> <span>Copy</span></button></div><pre><code>git status --short
+git diff --staged</code></pre><span class="copy-feedback" role="status"></span></div></div>
+ <div class="check-note"><h3><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#CircleCheck"></use></svg> What to look for</h3><p>Read the added and removed lines. Check that the intended environment was edited and that generated files or local configuration were not staged by mistake.</p></div></div>
+ <div class="guide-next"><div><h2>Related projects<span>.</span></h2><div class="study-links"><a class="study-link " href="gitops-fleet.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> Multi-cluster GitOps waves</a><a class="study-link " href="jenkins-java.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> Java delivery pipeline</a><a class="study-link " href="azure-build.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> .NET build on Azure Pipelines</a></div></div>
+ <div><h2>Related tools<span>.</span></h2><div class="chips"><a class="tool-link chip" href="tool-github.html" title="GitHub guide" aria-label="Learn about GitHub" data-label="GitHub"><img src="tech/github.webp" width="130" height="130" alt=""><span>GitHub</span></a><a class="tool-link chip" href="tool-argocd.html" title="Argo CD guide" aria-label="Learn about Argo CD" data-label="Argo CD"><img src="tech/argocd.webp" width="130" height="130" alt=""><span>Argo CD</span></a><a class="tool-link chip" href="tool-githubactions.html" title="GitHub Actions guide" aria-label="Learn about GitHub Actions" data-label="GitHub Actions"><img src="tech/githubactions.webp" width="130" height="130" alt=""><span>GitHub Actions</span></a></div></div></div>
+ <div class="under-links"><a class="btn light" href="tools.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Layers"></use></svg> All tools</a><a class="btn light" href="projects.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#FolderCode"></use></svg> All projects</a></div></section></main>
+<footer class="wrap footer"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a><p>© <span id="year">2026</span> Satya Narayan Maheshwari</p><a href="connect.html">Let’s connect</a></footer>
+</body></html>

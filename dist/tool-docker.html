@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker guide | Satya Narayan Maheshwari</title>
+<meta name="description" content="Packages an application and its dependencies into a portable image."><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icons/satya.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff" href="fonts/display.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/body.woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="guides.css">
+<script src="portfolio.js" defer></script>
+</head>
+<body class="page-tool-docker"><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap nav-wrap"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a>
+<nav class="navigation" aria-label="Main" id="navigation"><a href="home.html">Home</a><a href="projects.html">Projects</a><a href="tools.html" aria-current="page">Tools</a><a href="experience.html">Experience</a><a href="training.html">Training</a><a href="certifications.html">Certifications</a></nav>
+<div class="nav-actions"><a class="btn dark connect" href="connect.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#MessageSquare"></use></svg> Let’s connect</a><button class="menu iconbutton" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Menu"></use></svg><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#X"></use></svg></button></div></div></header>
+<main id="main"><section class="guide-head"><div class="wrap guide-head-grid">
+ <div><div class="crumb"><a href="tools.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> All tools</a><span>/</span>Cloud & containers</div>
+ <h1 class="page-title">Docker<span>.</span></h1><p class="deck">Packages an application and its dependencies into a portable image.</p>
+ <div class="inline-actions"><a class="btn primary" href="jenkins-parallel.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> Try the lab</a><a class="btn light" href="https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/" target="_blank" rel="noopener noreferrer"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> Official docs</a></div></div>
+ <div class="guide-graphic"><a class="icon-stage" href="#example" aria-label="See the Docker example"><img src="tech/docker.webp" width="130" height="130" alt="Docker"></a><div class="mini-flow"><span>Dockerfile</span><span>Image</span><span>Container</span></div></div>
+ </div></section>
+ <section class="wrap guide-read"><div class="where">
+ <article><h2>What it does<span>.</span></h2><p>A Dockerfile describes how to build an image. A container is a running instance of that image with its own processes and filesystem view. Many containers can start from the same image.</p></article>
+ <article><h2>Why it matters<span>.</span></h2><p>A build that works on one laptop can fail on an agent with a different runtime. Using the same image in development and CI makes those differences easier to isolate.</p></article></div>
+ <div class="case-layout example-layout" id="example"><div class="case-notes"><div class="eyebrow"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Practical example</div><h2>Find a stopped test runner</h2><p>A CI runner starts and immediately disappears from the normal list of running containers. Include stopped containers to see what happened.</p></div>
+ <div class="guide-snippet"><div class="sample-box"><div class="sample-top"><span><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Command</span><button type="button" class="copy-code" aria-label="Copy example"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Copy"></use></svg> <span>Copy</span></button></div><pre><code>docker ps -a
+docker logs test-runner</code></pre><span class="copy-feedback" role="status"></span></div></div>
+ <div class="check-note"><h3><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#CircleCheck"></use></svg> What to look for</h3><p>Find test-runner and read its exit status. Exit code 0 can be normal for a completed job. For a nonzero exit, start with the first application error in the logs.</p></div></div>
+ <div class="guide-next"><div><h2>Related projects<span>.</span></h2><div class="study-links"><a class="study-link " href="jenkins-parallel.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> Jenkins test scheduling</a><a class="study-link " href="podquiz.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> PodQuiz</a></div></div>
+ <div><h2>Related tools<span>.</span></h2><div class="chips"><a class="tool-link chip" href="tool-podman.html" title="Podman guide" aria-label="Learn about Podman" data-label="Podman"><img src="tech/podman.webp" width="130" height="130" alt=""><span>Podman</span></a><a class="tool-link chip" href="tool-jenkins.html" title="Jenkins guide" aria-label="Learn about Jenkins" data-label="Jenkins"><img src="tech/jenkins.webp" width="130" height="130" alt=""><span>Jenkins</span></a><a class="tool-link chip" href="tool-kubernetes.html" title="Kubernetes guide" aria-label="Learn about Kubernetes" data-label="Kubernetes"><img src="tech/kubernetes.webp" width="130" height="130" alt=""><span>Kubernetes</span></a></div></div></div>
+ <div class="under-links"><a class="btn light" href="tools.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Layers"></use></svg> All tools</a><a class="btn light" href="projects.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#FolderCode"></use></svg> All projects</a></div></section></main>
+<footer class="wrap footer"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a><p>© <span id="year">2026</span> Satya Narayan Maheshwari</p><a href="connect.html">Let’s connect</a></footer>
+</body></html>

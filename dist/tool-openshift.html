@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenShift guide | Satya Narayan Maheshwari</title>
+<meta name="description" content="Runs Kubernetes applications and exposes them through Routes."><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icons/satya.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff" href="fonts/display.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/body.woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="guides.css">
+<script src="portfolio.js" defer></script>
+</head>
+<body class="page-tool-openshift"><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap nav-wrap"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a>
+<nav class="navigation" aria-label="Main" id="navigation"><a href="home.html">Home</a><a href="projects.html">Projects</a><a href="tools.html" aria-current="page">Tools</a><a href="experience.html">Experience</a><a href="training.html">Training</a><a href="certifications.html">Certifications</a></nav>
+<div class="nav-actions"><a class="btn dark connect" href="connect.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#MessageSquare"></use></svg> Let’s connect</a><button class="menu iconbutton" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Menu"></use></svg><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#X"></use></svg></button></div></div></header>
+<main id="main"><section class="guide-head"><div class="wrap guide-head-grid">
+ <div><div class="crumb"><a href="tools.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> All tools</a><span>/</span>Cloud & containers</div>
+ <h1 class="page-title">OpenShift<span>.</span></h1><p class="deck">Runs Kubernetes applications and exposes them through Routes.</p>
+ <div class="inline-actions"><a class="btn primary" href="openshift-canary.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> Try the lab</a><a class="btn light" href="https://docs.redhat.com/en/documentation/openshift_container_platform/4.18/html/ingress_and_load_balancing/routes" target="_blank" rel="noopener noreferrer"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> Official docs</a></div></div>
+ <div class="guide-graphic"><a class="icon-stage" href="#example" aria-label="See the OpenShift example"><img src="tech/openshift.webp" width="130" height="130" alt="OpenShift"></a><div class="mini-flow"><span>Route</span><span>Service</span><span>Ready Pods</span></div></div>
+ </div></section>
+ <section class="wrap guide-read"><div class="where">
+ <article><h2>What it does<span>.</span></h2><p>Red Hat OpenShift combines Kubernetes with tools for managing projects, building applications and routing traffic. A Route connects a public hostname to a Service inside the cluster.</p></article>
+ <article><h2>Why it matters<span>.</span></h2><p>During a release, two versions can run side by side. A team can direct a small share of requests to the new version, compare errors and keep the existing version ready for a quick switch back.</p></article></div>
+ <div class="case-layout example-layout" id="example"><div class="case-notes"><div class="eyebrow"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Practical example</div><h2>Check a canary release</h2><p>The new version of a shop should receive about one in ten requests. Check the Route and its backing Services before interpreting request graphs.</p></div>
+ <div class="guide-snippet"><div class="sample-box"><div class="sample-top"><span><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Command</span><button type="button" class="copy-code" aria-label="Copy example"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Copy"></use></svg> <span>Copy</span></button></div><pre><code>oc get route shop -n demo -o yaml
+oc get endpointslices -n demo</code></pre><span class="copy-feedback" role="status"></span></div></div>
+ <div class="check-note"><h3><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#CircleCheck"></use></svg> What to look for</h3><p>Look for the main Service, alternate backends and their weights. A 90 to 10 split describes the intended mix. Check ready endpoints and real request counts because sessions can change the observed split.</p></div></div>
+ <div class="guide-next"><div><h2>Related projects<span>.</span></h2><div class="study-links"><a class="study-link " href="openshift-canary.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> OpenShift canary releases</a><a class="study-link " href="openshift-cutover.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> OpenShift blue-green cutover</a><a class="study-link " href="node-maintenance.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> Kubernetes drain planner</a></div></div>
+ <div><h2>Related tools<span>.</span></h2><div class="chips"><a class="tool-link chip" href="tool-kubernetes.html" title="Kubernetes guide" aria-label="Learn about Kubernetes" data-label="Kubernetes"><img src="tech/kubernetes.webp" width="130" height="130" alt=""><span>Kubernetes</span></a><a class="tool-link chip" href="tool-argocd.html" title="Argo CD guide" aria-label="Learn about Argo CD" data-label="Argo CD"><img src="tech/argocd.webp" width="130" height="130" alt=""><span>Argo CD</span></a><a class="tool-link chip" href="tool-prometheus.html" title="Prometheus guide" aria-label="Learn about Prometheus" data-label="Prometheus"><img src="tech/prometheus.webp" width="130" height="130" alt=""><span>Prometheus</span></a></div></div></div>
+ <div class="under-links"><a class="btn light" href="tools.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Layers"></use></svg> All tools</a><a class="btn light" href="projects.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#FolderCode"></use></svg> All projects</a></div></section></main>
+<footer class="wrap footer"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a><p>© <span id="year">2026</span> Satya Narayan Maheshwari</p><a href="connect.html">Let’s connect</a></footer>
+</body></html>

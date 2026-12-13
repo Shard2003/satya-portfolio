@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS data transfer cost review | Satya Narayan Maheshwari</title>
+<meta name="description" content="Model which S3 traffic can leave a NAT gateway path and estimate the change in processing costs."><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icons/satya.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff" href="fonts/display.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/body.woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="guides.css">
+<script src="portfolio.js" defer></script>
+<script src="labs/aws-nat.js" defer></script>
+<script src="simulator.js" defer></script>
+</head>
+<body class="page-aws-nat"><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap nav-wrap"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a>
+<nav class="navigation" aria-label="Main" id="navigation"><a href="home.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="tools.html">Tools</a><a href="experience.html">Experience</a><a href="training.html">Training</a><a href="certifications.html">Certifications</a></nav>
+<div class="nav-actions"><a class="btn dark connect" href="connect.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#MessageSquare"></use></svg> Let’s connect</a><button class="menu iconbutton" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Menu"></use></svg><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#X"></use></svg></button></div></div></header>
+<main id="main"><section class="wrap project-detail"><div class="crumb"><a href="projects.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Layers"></use></svg> Projects</a><span>/</span>Interactive lab</div><div class="detail-title"><div><h1 class="page-title">AWS data transfer cost review<span>.</span></h1><p class="deck">Estimate the effect of routing eligible same-region S3 traffic through a gateway endpoint. Keep the monthly NAT data processing estimate within a sample $150 budget.</p></div><div class="flow-logos"><ul class="toolset"><li><a class="tool-link tool-name" href="tool-aws.html" title="AWS guide" aria-label="Learn about AWS" data-label="AWS"><img src="tech/aws.webp" width="130" height="130" alt=""><span>AWS</span></a></li><li><a class="tool-link tool-name" href="tool-terraform.html" title="Terraform guide" aria-label="Learn about Terraform" data-label="Terraform"><img src="tech/terraform.webp" width="130" height="130" alt=""><span>Terraform</span></a></li><li><a class="tool-link tool-name" href="tool-grafana.html" title="Grafana guide" aria-label="Learn about Grafana" data-label="Grafana"><img src="tech/grafana.webp" width="130" height="130" alt=""><span>Grafana</span></a></li></ul></div></div>
+ <div class="workbench"><section class="parameters"><div class="control-head"><h2>Scenario inputs</h2><button id="reset-model" aria-label="Reset inputs" title="Reset inputs" class="iconbutton"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#RotateCcw"></use></svg></button></div>
+ <div class="presets"><button aria-pressed="true" id="incident">Incident</button><button aria-pressed="false" id="recovery">Recovery</button></div>
+ <div class="control"><div class="slider-row"><label for="slide-gb">Monthly traffic · GB</label>
+  <input id="value-gb" type="number" required min="500" max="30000" step="500" value="8000" aria-label="Monthly traffic · GB exact value"></div>
+  <input type="range" min="500" max="30000" step="500" value="8000" id="slide-gb" data-name="gb"></div><div class="control"><div class="slider-row"><label for="slide-eligible">Eligible S3 share · %</label>
+  <input id="value-eligible" type="number" required min="0" max="100" step="5" value="75" aria-label="Eligible S3 share · % exact value"></div>
+  <input type="range" min="0" max="100" step="5" value="75" id="slide-eligible" data-name="eligible"></div><div class="control"><div class="slider-row"><label for="slide-routed">Eligible traffic rerouted · %</label>
+  <input id="value-routed" type="number" required min="0" max="100" step="5" value="0" aria-label="Eligible traffic rerouted · % exact value"></div>
+  <input type="range" min="0" max="100" step="5" value="0" id="slide-routed" data-name="routed"></div><div class="control"><div class="slider-row"><label for="slide-rate">Sample rate · cents/GB</label>
+  <input id="value-rate" type="number" required min="1" max="12" step="0.5" value="5" aria-label="Sample rate · cents/GB exact value"></div>
+  <input type="range" min="1" max="12" step="0.5" value="5" id="slide-rate" data-name="rate"></div><p id="input-error" role="alert" hidden></p></section>
+ <section class="dashboard" aria-label="Simulation output"><div class="flow-labels">S3 traffic · Gateway endpoint · NAT usage</div>
+ <div id="diagnosis" aria-live="polite" aria-atomic="true"></div><div id="metrics"></div><div id="charts"></div>
+ <button class="text-link" id="save-report"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#FileText"></use></svg> Export result (JSON)</button></section></div>
+ <div class="model-info"><div><h2>How it works</h2><ol id="reasoning"></ol><p>The rate is an editable training assumption in US cents per GB. This exercise excludes hourly fees, transfer charges, taxes and other services. Check actual regional prices and eligibility before planning a change.</p>
+ <a class="text-link" href="https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html" target="_blank" rel="noopener noreferrer"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> AWS · Gateway endpoints for S3</a></div>
+ <aside class="source"><h3><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Run locally</h3>
+ <p>Unzip the project and open its folder. Use Node.js 18 or later to run the sample and its tests.</p>
+ <pre><code>node run.cjs incident.json
+node test.cjs</code></pre>
+ <a class="btn primary" href="labs/aws-nat.zip" download><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#FolderCode"></use></svg> Download code (.zip)</a>
+ <p class="fine">Offline simulation with sample data. No cloud credentials required.</p></aside></div><section class="walkthrough" id="walkthrough"><div class="section-heading"><h2>Project walkthrough<span>.</span></h2></div>
+ <div class="case-layout"><div class="case-notes"><h3>Why it matters</h3><p>A private subnet may send large transfers to S3 through a NAT gateway. A gateway endpoint can provide a different route for eligible traffic in the same AWS Region.</p>
+ <h3>Compare the presets</h3><p>In the sample, 8,000 GB at five cents per GB costs $400 in processing. Moving the eligible 75% leaves 2,000 GB on the NAT path and an estimated $100 processing charge.</p><h3>What to verify</h3><p>Confirm which route tables belong to the private subnets. Check endpoint and bucket access policies, run a test transfer, then compare the same usage period on the billing report.</p></div>
+ <aside class="case-sample"><div class="sample-box"><div class="sample-top"><span><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Example command</span><button type="button" class="copy-code" aria-label="Copy example"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Copy"></use></svg> <span>Copy</span></button></div><pre><code>aws ec2 describe-vpc-endpoints --region us-east-1</code></pre><span class="copy-feedback" role="status"></span></div><p class="fine">Illustrative example. Use the paths, resource names and context from your own test environment.</p>
+ <h3>Explore the tools</h3><div class="chips"><a class="tool-link chip" href="tool-aws.html" title="AWS guide" aria-label="Learn about AWS" data-label="AWS"><img src="tech/aws.webp" width="130" height="130" alt=""><span>AWS</span></a><a class="tool-link chip" href="tool-terraform.html" title="Terraform guide" aria-label="Learn about Terraform" data-label="Terraform"><img src="tech/terraform.webp" width="130" height="130" alt=""><span>Terraform</span></a><a class="tool-link chip" href="tool-grafana.html" title="Grafana guide" aria-label="Learn about Grafana" data-label="Grafana"><img src="tech/grafana.webp" width="130" height="130" alt=""><span>Grafana</span></a></div></aside></div></section><div class="under-links"><a class="btn light" href="projects.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Layers"></use></svg> All projects</a><a class="next-project" href="node-maintenance.html"><span>Next project</span><strong>Kubernetes drain planner</strong></a></div></section></main>
+<footer class="wrap footer"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a><p>© <span id="year">2026</span> Satya Narayan Maheshwari</p><a href="connect.html">Let’s connect</a></footer>
+</body></html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux guide | Satya Narayan Maheshwari</title>
+<meta name="description" content="Provides the operating system behind many servers and containers."><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icons/satya.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff" href="fonts/display.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/body.woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="guides.css">
+<script src="portfolio.js" defer></script>
+</head>
+<body class="page-tool-linux"><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap nav-wrap"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a>
+<nav class="navigation" aria-label="Main" id="navigation"><a href="home.html">Home</a><a href="projects.html">Projects</a><a href="tools.html" aria-current="page">Tools</a><a href="experience.html">Experience</a><a href="training.html">Training</a><a href="certifications.html">Certifications</a></nav>
+<div class="nav-actions"><a class="btn dark connect" href="connect.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#MessageSquare"></use></svg> Let’s connect</a><button class="menu iconbutton" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Menu"></use></svg><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#X"></use></svg></button></div></div></header>
+<main id="main"><section class="guide-head"><div class="wrap guide-head-grid">
+ <div><div class="crumb"><a href="tools.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> All tools</a><span>/</span>Systems & scripting</div>
+ <h1 class="page-title">Linux<span>.</span></h1><p class="deck">Provides the operating system behind many servers and containers.</p>
+ <div class="inline-actions"><a class="btn primary" href="ansible-waves.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> Try the lab</a><a class="btn light" href="https://www.freedesktop.org/software/systemd/man/latest/systemctl.html" target="_blank" rel="noopener noreferrer"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> Official docs</a></div></div>
+ <div class="guide-graphic"><a class="icon-stage" href="#example" aria-label="See the Linux example"><img src="tech/linux.webp" width="130" height="130" alt="Linux"></a><div class="mini-flow"><span>Service unit</span><span>Process</span><span>Journal</span></div></div>
+ </div></section>
+ <section class="wrap guide-read"><div class="where">
+ <article><h2>What it does<span>.</span></h2><p>Linux manages processes, memory, storage and networking. On a host that uses systemd, a service unit defines how the operating system starts and monitors an application.</p></article>
+ <article><h2>Why it matters<span>.</span></h2><p>A service that appears offline may have a missing file, bad permissions or a port conflict. Knowing where to find the first error saves time and avoids repeated restarts.</p></article></div>
+ <div class="case-layout example-layout" id="example"><div class="case-notes"><div class="eyebrow"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Practical example</div><h2>Diagnose a failed web service</h2><p>NGINX stopped responding after a configuration change. Check its current state and recent messages on the server.</p></div>
+ <div class="guide-snippet"><div class="sample-box"><div class="sample-top"><span><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Command</span><button type="button" class="copy-code" aria-label="Copy example"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Copy"></use></svg> <span>Copy</span></button></div><pre><code>systemctl status nginx --no-pager
+journalctl -u nginx -n 30 --no-pager</code></pre><span class="copy-feedback" role="status"></span></div></div>
+ <div class="check-note"><h3><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#CircleCheck"></use></svg> What to look for</h3><p>Look for the first error just before the service exited. A configuration line number suggests a syntax issue. An address already in use suggests another process is listening on the port.</p></div></div>
+ <div class="guide-next"><div><h2>Related projects<span>.</span></h2><div class="study-links"><a class="study-link " href="ansible-waves.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> Rolling Linux updates with Ansible</a><a class="study-link " href="postgres-restore.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> PostgreSQL restore rehearsal</a></div></div>
+ <div><h2>Related tools<span>.</span></h2><div class="chips"><a class="tool-link chip" href="tool-bash.html" title="Bash guide" aria-label="Learn about Bash" data-label="Bash"><img src="tech/bash.webp" width="130" height="130" alt=""><span>Bash</span></a><a class="tool-link chip" href="tool-redhat.html" title="RHEL guide" aria-label="Learn about RHEL" data-label="RHEL"><img src="tech/redhat.webp" width="130" height="130" alt=""><span>RHEL</span></a><a class="tool-link chip" href="tool-nginx.html" title="NGINX guide" aria-label="Learn about NGINX" data-label="NGINX"><img src="tech/nginx.webp" width="130" height="130" alt=""><span>NGINX</span></a></div></div></div>
+ <div class="under-links"><a class="btn light" href="tools.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Layers"></use></svg> All tools</a><a class="btn light" href="projects.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#FolderCode"></use></svg> All projects</a></div></section></main>
+<footer class="wrap footer"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a><p>© <span id="year">2026</span> Satya Narayan Maheshwari</p><a href="connect.html">Let’s connect</a></footer>
+</body></html>

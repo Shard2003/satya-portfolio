@@ -1,0 +1,123 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portfolio
+  namespace: satya-portfolio
+  labels:
+    app: satya-portfolio
+spec:
+  replicas: 2
+  revisionHistoryLimit: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: satya-portfolio
+  template:
+    metadata:
+      labels:
+        app: satya-portfolio
+      annotations:
+        portfolio-sha256: "__SHA256__"
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: unpack
+          image: nginx:stable-alpine
+          imagePullPolicy: IfNotPresent
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              cat /bundle/part-* > /site/.web.tgz
+              echo "__SHA256__  /site/.web.tgz" | sha256sum -c -
+              tar -xzf /site/.web.tgz -C /site
+              rm /site/.web.tgz
+              test -s /site/index.html
+              test -s /site/projects.html
+              test -s /site/tools.html
+              test -s /site/tool-openshift.html
+              test -s /site/experience.html
+              test -s /site/training.html
+              test -s /site/connect.html
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 8Mi
+            limits:
+              cpu: 250m
+              memory: 64Mi
+          volumeMounts:
+            - name: bundle
+              mountPath: /bundle
+              readOnly: true
+            - name: site
+              mountPath: /site
+      containers:
+        - name: web
+          image: nginx:stable-alpine
+          imagePullPolicy: IfNotPresent
+          command: ["nginx", "-c", "/settings/nginx.conf", "-g", "daemon off;"]
+          ports:
+            - name: http
+              containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          readinessProbe:
+            httpGet:
+              path: /index.html
+              port: http
+            periodSeconds: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /index.html
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 15
+            timeoutSeconds: 3
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 250m
+              memory: 64Mi
+          volumeMounts:
+            - name: site
+              mountPath: /site
+              readOnly: true
+            - name: settings
+              mountPath: /settings
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: site
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+        - name: settings
+          configMap:
+            name: __SETTINGS__
+        - name: bundle
+          projected:
+            sources:
+__SOURCES__

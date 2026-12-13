@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubernetes drain planner | Satya Narayan Maheshwari</title>
+<meta name="description" content="Test a node drain against the minimum available replica count and estimate how many recovery waves it takes."><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icons/satya.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff" href="fonts/display.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/body.woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="guides.css">
+<script src="portfolio.js" defer></script>
+<script src="labs/node-maintenance.js" defer></script>
+<script src="simulator.js" defer></script>
+</head>
+<body class="page-node-maintenance"><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap nav-wrap"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a>
+<nav class="navigation" aria-label="Main" id="navigation"><a href="home.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="tools.html">Tools</a><a href="experience.html">Experience</a><a href="training.html">Training</a><a href="certifications.html">Certifications</a></nav>
+<div class="nav-actions"><a class="btn dark connect" href="connect.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#MessageSquare"></use></svg> Let’s connect</a><button class="menu iconbutton" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Menu"></use></svg><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#X"></use></svg></button></div></div></header>
+<main id="main"><section class="wrap project-detail"><div class="crumb"><a href="projects.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Layers"></use></svg> Projects</a><span>/</span>Interactive lab</div><div class="detail-title"><div><h1 class="page-title">Kubernetes drain planner<span>.</span></h1><p class="deck">Evaluate a voluntary eviction against a PodDisruptionBudget. Keep a workload healthy while moving all its Pods off one node.</p></div><div class="flow-logos"><ul class="toolset"><li><a class="tool-link tool-name" href="tool-kubernetes.html" title="Kubernetes guide" aria-label="Learn about Kubernetes" data-label="Kubernetes"><img src="tech/kubernetes.webp" width="130" height="130" alt=""><span>Kubernetes</span></a></li><li><a class="tool-link tool-name" href="tool-ansible.html" title="Ansible guide" aria-label="Learn about Ansible" data-label="Ansible"><img src="tech/ansible.webp" width="130" height="130" alt=""><span>Ansible</span></a></li><li><a class="tool-link tool-name" href="tool-openshift.html" title="OpenShift guide" aria-label="Learn about OpenShift" data-label="OpenShift"><img src="tech/openshift.webp" width="130" height="130" alt=""><span>OpenShift</span></a></li></ul></div></div>
+ <div class="workbench"><section class="parameters"><div class="control-head"><h2>Scenario inputs</h2><button id="reset-model" aria-label="Reset inputs" title="Reset inputs" class="iconbutton"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#RotateCcw"></use></svg></button></div>
+ <div class="presets"><button aria-pressed="true" id="incident">Incident</button><button aria-pressed="false" id="recovery">Recovery</button></div>
+ <div class="control"><div class="slider-row"><label for="slide-replicas">Desired replicas</label>
+  <input id="value-replicas" type="number" required min="2" max="30" step="1" value="10" aria-label="Desired replicas exact value"></div>
+  <input type="range" min="2" max="30" step="1" value="10" id="slide-replicas" data-name="replicas"></div><div class="control"><div class="slider-row"><label for="slide-unready">Unready elsewhere</label>
+  <input id="value-unready" type="number" required min="0" max="8" step="1" value="2" aria-label="Unready elsewhere exact value"></div>
+  <input type="range" min="0" max="8" step="1" value="2" id="slide-unready" data-name="unready"></div><div class="control"><div class="slider-row"><label for="slide-minimum">Minimum available</label>
+  <input id="value-minimum" type="number" required min="1" max="30" step="1" value="8" aria-label="Minimum available exact value"></div>
+  <input type="range" min="1" max="30" step="1" value="8" id="slide-minimum" data-name="minimum"></div><div class="control"><div class="slider-row"><label for="slide-move">Healthy Pods to move</label>
+  <input id="value-move" type="number" required min="1" max="10" step="1" value="4" aria-label="Healthy Pods to move exact value"></div>
+  <input type="range" min="1" max="10" step="1" value="4" id="slide-move" data-name="move"></div><div class="control"><div class="slider-row"><label for="slide-wait">Replacement time · sec</label>
+  <input id="value-wait" type="number" required min="10" max="180" step="5" value="45" aria-label="Replacement time · sec exact value"></div>
+  <input type="range" min="10" max="180" step="5" value="45" id="slide-wait" data-name="wait"></div><p id="input-error" role="alert" hidden></p></section>
+ <section class="dashboard" aria-label="Simulation output"><div class="flow-labels">Pod health · Disruption limit · Drain waves</div>
+ <div id="diagnosis" aria-live="polite" aria-atomic="true"></div><div id="metrics"></div><div id="charts"></div>
+ <button class="text-link" id="save-report"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#FileText"></use></svg> Export result (JSON)</button></section></div>
+ <div class="model-info"><div><h2>How it works</h2><ol id="reasoning"></ol><p>One workload, an integer minAvailable budget, no pending disruptions or concurrent rollouts. The target node hosts healthy Pods. Readiness and placement constraints may change during the drain.</p>
+ <a class="text-link" href="https://kubernetes.io/docs/tasks/run-application/configure-pdb/" target="_blank" rel="noopener noreferrer"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> Kubernetes · Disruption budgets</a></div>
+ <aside class="source"><h3><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Run locally</h3>
+ <p>Unzip the project and open its folder. Use Node.js 18 or later to run the sample and its tests.</p>
+ <pre><code>node run.cjs incident.json
+node test.cjs</code></pre>
+ <a class="btn primary" href="labs/node-maintenance.zip" download><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#FolderCode"></use></svg> Download code (.zip)</a>
+ <p class="fine">Offline simulation with sample data. No cloud credentials required.</p></aside></div><section class="walkthrough" id="walkthrough"><div class="section-heading"><h2>Project walkthrough<span>.</span></h2></div>
+ <div class="case-layout"><div class="case-notes"><h3>Why it matters</h3><p>A planned node drain can interrupt a service that already has unhealthy copies. A PodDisruptionBudget limits voluntary disruptions while the team moves workloads.</p>
+ <h3>Compare the presets</h3><p>Out of ten replicas, two are unready. The eight healthy copies are all needed, so the first eviction waits. Restore both copies to allow two moves at a time. Four moves then take two 45-second waves.</p><h3>What to verify</h3><p>Inspect the allowed disruptions and verify replacements become ready on other nodes. Resolve capacity or readiness problems before trying the drain again.</p></div>
+ <aside class="case-sample"><div class="sample-box"><div class="sample-top"><span><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Example commands</span><button type="button" class="copy-code" aria-label="Copy example"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Copy"></use></svg> <span>Copy</span></button></div><pre><code>kubectl get pdb -n shop
+kubectl get pods -n shop -o wide</code></pre><span class="copy-feedback" role="status"></span></div><p class="fine">Illustrative example. Use the paths, resource names and context from your own test environment.</p>
+ <h3>Explore the tools</h3><div class="chips"><a class="tool-link chip" href="tool-kubernetes.html" title="Kubernetes guide" aria-label="Learn about Kubernetes" data-label="Kubernetes"><img src="tech/kubernetes.webp" width="130" height="130" alt=""><span>Kubernetes</span></a><a class="tool-link chip" href="tool-ansible.html" title="Ansible guide" aria-label="Learn about Ansible" data-label="Ansible"><img src="tech/ansible.webp" width="130" height="130" alt=""><span>Ansible</span></a><a class="tool-link chip" href="tool-openshift.html" title="OpenShift guide" aria-label="Learn about OpenShift" data-label="OpenShift"><img src="tech/openshift.webp" width="130" height="130" alt=""><span>OpenShift</span></a></div></aside></div></section><div class="under-links"><a class="btn light" href="projects.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Layers"></use></svg> All projects</a><a class="next-project" href="retry-load.html"><span>Next project</span><strong>Retry storms in a Python service</strong></a></div></section></main>
+<footer class="wrap footer"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a><p>© <span id="year">2026</span> Satya Narayan Maheshwari</p><a href="connect.html">Let’s connect</a></footer>
+</body></html>

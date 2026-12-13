@@ -1,0 +1,187 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: podquiz-page
+  namespace: pq-lab
+data:
+  index.html: |
+    <!doctype html>
+    <html lang="en-IN">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>PodQuiz · Kubernetes practice</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%235944db' d='M16 1 30 9v15l-14 7L2 24V9Z'/%3E%3Cpath fill='none' stroke='white' stroke-width='2' d='m4 10 12 7 12-7M16 17v12'/%3E%3C/svg%3E">
+    <style>
+    *{box-sizing:border-box}body{--accent:#5b42d9;--ink:#181833;--muted:#61647c;--line:#dbddec;--mist:#f0edff;--edge:#4933b6;--ok:#036952;--soft:#e3f7ef;--bad:#ae353c;--pink:#fff0ef;margin:0;font:1rem/1.5 Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f6f7fc}body.v2{--accent:#086c64;--edge:#03544f;--mist:#e1f5f0;background:#f1f8f7}
+    a,button{font:inherit;cursor:pointer;color:inherit;text-decoration:none;font-weight:600}button{border:0;background:none;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #ed9f31;outline-offset:4px}button:disabled{cursor:default}svg{display:block}h1,h2,h3,p{margin:0}button,a,.chip,.brand,.flex{display:inline-flex;align-items:center;justify-content:center;gap:9px}header{background:#fff;border-bottom:1px solid #e7e8f3}header>div,main{width:min(1100px,92%);margin:auto}.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.bar{height:78px}.brand{font-size:1.52rem;font-weight:800;letter-spacing:-1px}.brand svg{color:var(--accent)}.btn{padding:11px 18px;border-radius:10px;background:var(--accent);color:white;line-height:1.35}.btn:hover:not(:disabled){background:var(--edge)}.btn:disabled{background:#e6e7f1;color:#686b84}.btn.outline{border:1px solid var(--line);background:white;color:var(--ink);font-size:.9375rem}.btn.outline:hover{background:var(--mist);color:var(--accent);border-color:var(--accent)}.top{margin:41px 0 26px}.eyebrow{font-size:.8125rem;font-weight:750;letter-spacing:1.45px;text-transform:uppercase;color:var(--accent);margin-bottom:5px}h1{font-size:clamp(1.875rem,4vw,2.625rem);line-height:1.2;letter-spacing:-1.65px}h2{font-size:clamp(1.35rem,2.3vw,1.71rem);line-height:1.36;letter-spacing:-.63px}.muted,.plain{color:var(--muted)}.plain{font-size:.9375rem;padding:6px}.plain:hover{color:var(--accent)}.grid{display:grid;grid-template-columns:minmax(0,1fr) 316px;align-items:start;gap:24px}.paper{background:#fff;border:1px solid #e0e2ef;border-radius:20px;box-shadow:0 4px 14px #30326605}.quiz{padding:31px 34px 28px}.chip{border-radius:7px;background:var(--mist);color:var(--edge);padding:5px 11px;font-size:.875rem;font-weight:650}.count{font-size:.9375rem;font-weight:600;color:var(--muted)}.progress{display:flex;gap:5px;margin:17px 0 26px}.progress span{height:5px;flex:1;border-radius:10px;background:#e9eaf4}.progress .here{background:var(--accent)}.progress .good{background:#13a782}.progress .bad{background:#d25960}.answers{display:grid;gap:11px;margin:24px 0}.answer{width:100%;padding:12px 16px;min-height:60px;border:1.5px solid var(--line);border-radius:12px;text-align:left;justify-content:flex-start;gap:14px;font-weight:550}.letter{display:grid;place-items:center;border-radius:8px;font-size:.92rem;font-weight:700;background:#f2f3fa;color:#555974;min-width:33px;height:33px}.answer:hover:not(:disabled),.answer.chosen{border-color:var(--accent);color:var(--edge);background:var(--mist)}.answer.chosen .letter{background:var(--accent);color:#fff}.answer.right{background:var(--soft);color:var(--ok);border-color:#55ba97}.answer.wrong{background:var(--pink);color:var(--bad);border-color:#dc8288}.right .letter{background:var(--ok);color:#fff}.wrong .letter{background:var(--bad);color:#fff}.symbol{margin-left:auto;font-size:1.25rem}
+    .feedback{padding:15px 17px;color:var(--ok);background:var(--soft);border-radius:10px;margin:-5px 0 20px}.feedback.miss{background:var(--pink);color:#842731}.feedback strong{display:block;margin-bottom:4px}.actions{border-top:1px solid #e7e7f1;padding-top:21px}.actions .btn{min-width:154px}.actions small{font-size:.875rem;color:var(--muted)}.score{position:relative;color:white;background:var(--accent);border-radius:20px;overflow:hidden;padding:25px 23px;min-height:184px}.score svg{position:absolute;inset:0 0 auto auto;width:59%;height:100%}.score h3{font-size:1rem;font-weight:600}.figure{display:flex;gap:6px;align-items:baseline;font-size:1.34rem;font-weight:500;margin:4px 0 9px}.figure b{font-size:3.1rem;letter-spacing:-2.5px;line-height:1.3}.score p{font-size:.93rem}.map{margin-top:18px;padding:22px}.map h3{font-size:1.06rem;letter-spacing:-.35px}.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:18px 0}.numbers button{height:42px;border-radius:10px;background:#f5f6fb;color:#50536b;border:1px solid #e9e9f3}.numbers .right{background:var(--soft);color:var(--ok)}.numbers .wrong{background:var(--pink);color:var(--bad)}.numbers button:hover,.numbers .now{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}.legend{font-size:.875rem;display:flex;gap:20px}.success{color:var(--ok)}.fail{color:var(--bad)}.status{padding:17px 5px;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}.status .flex{margin-right:6px;color:var(--ink)}.status p{margin-top:3px}.result h2{font-size:2rem}.result p{margin:10px 0 19px}.result .btn{margin:5px 8px 5px 0}.review{border-top:1px solid var(--line);margin-top:17px;padding-top:15px}.review summary{cursor:pointer;font-weight:600}.review p{margin:8px 0 0}.review small{font-size:.9rem}.score>*:not(svg){position:relative}main{padding-bottom:32px}.nodisplay{display:none!important}
+    @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr) 260px;gap:16px}.quiz{padding:24px}.map{padding:16px}.numbers{gap:6px}.score{padding:20px 16px}.score svg{width:56%}.top{margin-top:28px}.actions small{display:none}.actions{justify-content:flex-end}}
+    @media(max-width:735px){.bar{height:67px}.brand{font-size:1.22rem;gap:6px}.brand svg{width:29px}.bar .btn{font-size:.875rem;padding:9px 11px}.bar .btn svg{display:none}.grid{display:flex;flex-direction:column}.quiz,aside{width:100%}.quiz{padding:19px}.top{margin:25px 0 17px;align-items:flex-end}.plain{font-size:.875rem}.top .plain{gap:4px}.progress{margin:15px 0 20px}.answers{gap:9px;margin:17px 0}.answer{padding:11px 12px;min-height:53px;gap:10px}.letter{min-width:29px;height:29px}.actions{padding-top:16px}.actions .btn{width:100%}.score{min-height:136px;padding:14px 21px}.score svg{width:50%}.figure b{font-size:2.3rem}.figure{margin:1px 0 4px}.map{margin-top:14px}.eyebrow{font-size:.75rem}.numbers{gap:8px}.top h1{font-size:1.8rem}.count{font-size:.86rem}.chip{font-size:.8125rem}.result .btn{width:100%;margin-right:0}}
+    </style>
+    </head>
+    <body>
+    <header><div class="bar"><div class="brand"><svg width="36" height="38" viewBox="0 0 36 38" aria-hidden="true"><path fill="currentColor" d="m18 1 16 9v18l-16 9-16-9V10Z"/><path stroke="white" stroke-width="2.4" fill="none" d="m2 10 16 9 16-9M18 19v18M10 5.5l16 9v9"/></svg>PodQuiz</div><div id="launch"></div></div></header>
+    <main>
+    <div class="top row"><div><div class="eyebrow">Hinglish practice</div><h1>Kubernetes Quiz</h1></div><button class="plain" id="reset"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v6h6"/><path d="M3 9a7 7 0 1 1 1 5"/></svg>Restart</button></div>
+    <div class="grid">
+    <section class="paper quiz" id="quiz" aria-label="Quiz" tabindex="-1"></section>
+    <aside><section class="score">
+    <svg viewBox="0 0 182 192" aria-hidden="true"><defs>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fff" opacity=".23"/></pattern>
+    <g id="cube" stroke="white" stroke-width="1.25" stroke-linejoin="round"><path d="m0 0 27 15 27-15-27-15Z" fill="#f6f5ff"/><path d="M0 0v31l27 15V15Z" fill="#b6b2fc"/><path d="M54 0v31L27 46V15Z" fill="#8581e7"/><path d="m10 0 17 9.5L44 0l-17-9.5Z" fill="#ccc9ff" stroke="none"/></g></defs>
+    <rect width="182" height="192" fill="url(#dots)"/><path d="M7 123 93 171 177 123 93 77Z" fill="none" stroke="white" opacity=".54" stroke-dasharray="4 4"/>
+    <path d="m22 120 71 40 70-40-70-40Z" fill="#211466" opacity=".29"/>
+    <use href="#cube" x="65" y="58"/><use href="#cube" x="31" y="81"/><use href="#cube" x="99" y="81"/><use href="#cube" x="65" y="103"/>
+    <g stroke="white" stroke-width="1.8" stroke-linejoin="round"><path d="m65 52 27 15 27-15-27-15Z" fill="#c0ffed"/><path d="M65 52v31l27 15V67Z" fill="#63e5d3"/><path d="M119 52v31L92 98V67Z" fill="#37bfbe"/></g>
+    <path d="M139 24v14M132 31h14M37 44v10M32 49h10M146 145v10M141 150h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <h3>Your score</h3><div class="figure"><b id="points">0</b><span id="total">/ 10</span></div><p id="done">0 answered</p>
+    </section>
+    <section class="paper map"><h3>Questions</h3><nav class="numbers" id="numbers" aria-label="Select a question"></nav><div class="legend" id="legend"></div></section>
+    <div class="status" id="runtime" role="status"></div>
+    </aside></div>
+    </main>
+    <script>
+    const hosted = false;
+    const bank=[
+    ["Workloads","Kubernetes mein app chalane ki sabse chhoti deployable unit kya hai?",["Node","Pod","Service","Deployment"],1,"Pod ke andar ek ya zyada containers chal sakte hain. Ek hi Pod ke containers network share karte hain.",13],
+    ["Scheduling","Naye Pod ke liye suitable node kaun chunta hai?",["kubelet","etcd","kube-scheduler","CoreDNS"],2,"Scheduler resources aur placement rules dekhta hai. Node chunne ke baad kubelet containers start karwata hai.",6],
+    ["Deployment","Deployment ki managed copies mein se ek Pod delete ho gaya. Kaun uski jagah naya Pod banwata hai?",["ReplicaSet controller","Service","ConfigMap","Ingress controller"],0,"ReplicaSet actual aur desired replicas compare karta hai. Ek copy kam ho to replacement Pod banwata hai.",15],
+    ["Networking","Service ka port 80 hai aur targetPort 8080 hai. Pod ke andar app kis port par sunegi?",["443","80","30080","8080"],3,"Client Service ke port 80 ko call karta hai. Service request ko backend ke targetPort 8080 par bhejti hai.",29],
+    ["Configuration","Website ka public title image rebuild kiye bina store karna hai. Kya use karoge?",["PersistentVolume","ConfigMap","RoleBinding","Namespace"],1,"ConfigMap normal settings aur chhoti files ke liye hai. Is lab ka HTML bhi ConfigMap mein hai.",22],
+    ["Troubleshooting","Pod Running hai lekin READY 0/1 hai. Sabse pehle kis command se events dekhoge?",["kubectl get ns","kubectl top nodes","kubectl describe pod NAME","kubectl get storageclass"],2,"Actual Pod ka naam lagao. Events mein readiness probe, port aur doosre errors ka reason mil sakta hai.",36],
+    ["Storage","Container restart hua, lekin Pod wahi hai. Uske emptyDir ka kya hoga?",["Files rahengi","Files turant delete hongi","Volume PVC ban jaayega","Data etcd mein chala jaayega"],0,"emptyDir ka lifetime Pod se juda hai. Pod hatne par uska data chala jaata hai.",23],
+    ["Availability","Har eligible node par ek log collector chahiye. Kya banaoge?",["Service","Deployment","Job","DaemonSet"],3,"DaemonSet har eligible node par Pod ki ek copy manage karta hai. Naya eligible node aane par wahan bhi Pod aata hai.",17],
+    ["Permissions","Sirf ek namespace mein Role ko ServiceAccount se kaun jodta hai?",["ClusterRole","RoleBinding","Secret","ResourceQuota"],1,"Role mein rules hote hain. RoleBinding un rules ko us namespace mein identity ke saath jodta hai.",33],
+    ["Rollout","Naya release galat hai. Pichhle saved Pod template par lautne ke liye kya chalaoge?",["kubectl rollout restart deploy/web","kubectl get rs","kubectl rollout undo deploy/web","kubectl scale deploy/web --replicas=2"],2,"Undo pichhla saved Pod template laata hai. Phir rollout status se verify karo. Database ka data isse restore nahi hota.",16],
+    ["Bonus · v2","Kaunsa change Deployment ki nayi revision banata hai?",["Pod template mein env badalna","Sirf replicas badhana","Service ka port badalna","Sirf logs padhna"],0,"Pod template badalne par rollout hota hai. Is lab mein RELEASE=v2 se yahi hua.",16]
+    ];
+    const el=id=>document.getElementById(id);
+    let version='v1',key='',order=[],at=0,picks={},choice=-1,finished=false;
+    function persist(){try{localStorage.setItem(key,JSON.stringify({order,at,picks,finished}))}catch{}}
+    function start(ids,restore=false){
+     order=ids;at=0;picks={};finished=false;choice=-1;
+     if(restore)try{const t=JSON.parse(localStorage.getItem(key));if(t&&Array.isArray(t.order)&&t.order.length&&t.order.every(i=>ids.includes(i))&&t.at>=0&&t.at<t.order.length&&t.picks){order=t.order;at=t.at;picks=t.picks;finished=t.finished}}catch{}
+     render()
+    }
+    function jump(i){at=i;choice=-1;finished=false;render();el('quiz').scrollIntoView({block:'nearest'})}
+    function render(){
+     const id=order[at],q=bank[id],size=order.length,isDone=id in picks;
+     const done=order.filter(i=>i in picks),missed=done.filter(i=>picks[i]!==bank[i][3]),correct=done.length-missed.length;
+     const style=i=>!(i in picks)?'':picks[i]===bank[i][3]?'right':'wrong';
+     el('points').textContent=correct;el('total').textContent='/ '+size;el('done').textContent=done.length+' of '+size+' answered';
+     el('legend').innerHTML='<span class="success">✓ '+correct+' correct</span><span class="fail">× '+missed.length+' wrong</span>';
+     el('numbers').innerHTML=order.map((i,j)=>'<button data-nav="'+j+'" aria-label="Question '+(j+1)+' '+style(i)+'" class="'+style(i)+(j===at&&!finished?' now':'')+'">'+(j+1)+'</button>').join('');
+     document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>jump(+b.dataset.nav));persist();
+     const root=el('quiz');
+     if(finished){
+      root.innerHTML='<div class="result"><div class="eyebrow">Quiz complete</div><h2>'+correct+' / '+size+' correct</h2><p>'+(missed.length?'Neeche galat answers ka reason dekho, phir unhe dobara try karo.':'Sabhi answers sahi hain. Ab apne cluster par rollout aur rollback try karo.')+'</p>'+(missed.length?'<button class="btn" id="retry">Retry mistakes</button>':'')+'<button class="btn outline" id="again">Full quiz</button>'+order.map((i,j)=>'<details class="review" '+(style(i)==='wrong'?'open':'')+'><summary>'+ (j+1)+'. '+bank[i][1]+'</summary><p class="'+(style(i)==='wrong'?'fail':'success')+'">Your answer · '+bank[i][2][picks[i]]+'</p><p><b>Correct · '+bank[i][2][bank[i][3]]+'</b></p><p>'+bank[i][4]+'</p><small class="muted">Hinglish notes · p. '+bank[i][5]+'</small></details>').join('')+'</div>';
+      if(missed.length)el('retry').onclick=()=>start(missed);el('again').onclick=()=>start(all());return
+     }
+     const good=picks[id]===q[3];
+     root.innerHTML='<div class="row"><span class="chip">'+q[0]+'</span><span class="count">Question '+(at+1)+' of '+size+'</span></div><div class="progress">'+order.map((i,j)=>'<span class="'+(i in picks?(style(i)==="right"?"good":"bad"):j===at?"here":"")+'"></span>').join('')+'</div><h2>'+q[1]+'</h2><div class="answers">'+q[2].map((v,i)=>{
+      const state=isDone?(i===q[3]?'right':i===picks[id]?'wrong':''):choice===i?'chosen':'';
+      return '<button class="answer '+state+'" data-pick="'+i+'" aria-pressed="'+((isDone?picks[id]:choice)===i)+'" '+(isDone?'disabled':'')+'><span class="letter">'+('ABCD'[i])+'</span><span>'+v+'</span><span class="symbol">'+(state==='right'?'✓':state==='wrong'?'×':'')+'</span></button>'
+     }).join('')+'</div>'+(isDone?'<div role="status" class="feedback '+(good?'':'miss')+'"><strong>'+(good?'Bilkul sahi!':'Sahi answer · '+q[2][q[3]])+'</strong>'+q[4]+'</div>':'')+'<div class="row actions"><small>'+(isDone?'Hinglish notes · p. '+q[5]:'Choose one answer')+'</small><button class="btn" id="check" '+(!isDone&&choice===-1?'disabled':'')+'>'+(isDone?(done.length===size?'See results':'Next question'):'Check answer')+'</button></div>';
+     root.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{choice=+b.dataset.pick;render();root.querySelectorAll('[data-pick]')[choice].focus({preventScroll:true})});
+     el('check').onclick=()=>{if(!isDone&&choice!==-1){picks[id]=choice;choice=-1;render();el('check').focus({preventScroll:true});el('check').scrollIntoView({block:'nearest'})}else if(done.length===size){finished=true;render();root.scrollIntoView({block:'start'})}else{let n=at;do{n=(n+1)%size}while(order[n] in picks);jump(n)}}
+    }
+    function all(){return Array.from({length:version==='v2'?11:10},(_,i)=>i)}
+    async function loadPod(){
+     const info=el('runtime');let next='v1';
+     if(hosted){el('launch').innerHTML='<a href="deploy.html" class="btn">Deploy on Kubernetes</a>';info.innerHTML='<b>Browser preview · v1</b><p>Deploy karne par yahan Pod ka naam dikhega.</p>'}
+     else{
+      el('launch').innerHTML='<button class="btn outline" id="probe">Check serving Pod</button>';el('probe').onclick=loadPod;el('probe').disabled=true;
+      try{const res=await fetch('runtime.json',{cache:'no-store'});if(!res.ok)throw Error();const data=await res.json();if(!data.pod||!['v1','v2'].includes(data.version))throw Error();next=data.version;info.innerHTML='<b>Serving Pod · '+next+'</b><p></p>';info.querySelector('p').textContent=data.pod+' · '+new Date().toLocaleTimeString('en-IN');el('probe').textContent=next+' · Check serving Pod'}catch{info.textContent='Pod details nahi mili. Deployment aur runtime.json check karo.';next=version}
+      el('probe').disabled=false
+     }
+     if(!key||version!==next){version=next;key='podquiz.1.'+version;document.body.classList.toggle('v2',version==='v2');start(all(),true)}
+    }
+    el('reset').onclick=()=>{if(!Object.keys(picks).length||confirm('Quiz restart karein? Is version ke answers reset honge.'))start(all())};
+    loadPod()
+    </script></body></html>
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: podquiz
+  namespace: pq-lab
+spec:
+  replicas: 2
+  revisionHistoryLimit: 4
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: podquiz
+  template:
+    metadata:
+      labels:
+        app: podquiz
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: web
+          image: nginx:stable-alpine
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              case "$RELEASE" in v1|v2) ;; *) exit 1 ;; esac
+              printf '{"pod":"%s","version":"%s"}\n' "$POD_NAME" "$RELEASE" > /usr/share/nginx/html/runtime.json
+              exec nginx -g 'daemon off;'
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: RELEASE
+              value: v1
+          ports:
+            - name: http
+              containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /runtime.json
+              port: http
+            periodSeconds: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+          volumeMounts:
+            - name: page
+              mountPath: /usr/share/nginx/html/index.html
+              subPath: index.html
+              readOnly: true
+      volumes:
+        - name: page
+          configMap:
+            name: podquiz-page
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: podquiz
+  namespace: pq-lab
+spec:
+  type: NodePort
+  selector:
+    app: podquiz
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      nodePort: 30080

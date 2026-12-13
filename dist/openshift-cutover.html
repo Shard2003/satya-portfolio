@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenShift blue-green cutover | Satya Narayan Maheshwari</title>
+<meta name="description" content="Check whether two releases can run together before moving an OpenShift Route to the new version."><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icons/satya.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff" href="fonts/display.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/body.woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="guides.css">
+<script src="portfolio.js" defer></script>
+<script src="labs/openshift-cutover.js" defer></script>
+<script src="simulator.js" defer></script>
+</head>
+<body class="page-openshift-cutover"><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap nav-wrap"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a>
+<nav class="navigation" aria-label="Main" id="navigation"><a href="home.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="tools.html">Tools</a><a href="experience.html">Experience</a><a href="training.html">Training</a><a href="certifications.html">Certifications</a></nav>
+<div class="nav-actions"><a class="btn dark connect" href="connect.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#MessageSquare"></use></svg> Let’s connect</a><button class="menu iconbutton" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Menu"></use></svg><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#X"></use></svg></button></div></div></header>
+<main id="main"><section class="wrap project-detail"><div class="crumb"><a href="projects.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Layers"></use></svg> Projects</a><span>/</span>Interactive lab</div><div class="detail-title"><div><h1 class="page-title">OpenShift blue-green cutover<span>.</span></h1><p class="deck">Keep the current release online while a complete replacement starts. Find how many new Pods fit in the project’s remaining CPU and memory quota.</p></div><div class="flow-logos"><ul class="toolset"><li><a class="tool-link tool-name" href="tool-openshift.html" title="OpenShift guide" aria-label="Learn about OpenShift" data-label="OpenShift"><img src="tech/openshift.webp" width="130" height="130" alt=""><span>OpenShift</span></a></li><li><a class="tool-link tool-name" href="tool-kubernetes.html" title="Kubernetes guide" aria-label="Learn about Kubernetes" data-label="Kubernetes"><img src="tech/kubernetes.webp" width="130" height="130" alt=""><span>Kubernetes</span></a></li><li><a class="tool-link tool-name" href="tool-helm.html" title="Helm guide" aria-label="Learn about Helm" data-label="Helm"><img src="tech/helm.webp" width="130" height="130" alt=""><span>Helm</span></a></li></ul></div></div>
+ <div class="workbench"><section class="parameters"><div class="control-head"><h2>Scenario inputs</h2><button id="reset-model" aria-label="Reset inputs" title="Reset inputs" class="iconbutton"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#RotateCcw"></use></svg></button></div>
+ <div class="presets"><button aria-pressed="true" id="incident">Incident</button><button aria-pressed="false" id="recovery">Recovery</button></div>
+ <div class="control"><div class="slider-row"><label for="slide-desired">Target replicas</label>
+  <input id="value-desired" type="number" required min="1" max="40" step="1" value="8" aria-label="Target replicas exact value"></div>
+  <input type="range" min="1" max="40" step="1" value="8" id="slide-desired" data-name="desired"></div><div class="control"><div class="slider-row"><label for="slide-cpu">Free CPU · mCPU</label>
+  <input id="value-cpu" type="number" required min="250" max="20000" step="250" value="3000" aria-label="Free CPU · mCPU exact value"></div>
+  <input type="range" min="250" max="20000" step="250" value="3000" id="slide-cpu" data-name="cpu"></div><div class="control"><div class="slider-row"><label for="slide-ram">Free memory · MiB</label>
+  <input id="value-ram" type="number" required min="512" max="32768" step="256" value="5120" aria-label="Free memory · MiB exact value"></div>
+  <input type="range" min="512" max="32768" step="256" value="5120" id="slide-ram" data-name="ram"></div><p id="input-error" role="alert" hidden></p></section>
+ <section class="dashboard" aria-label="Simulation output"><div class="flow-labels">Live release · Quota check · Route switch</div>
+ <div id="diagnosis" aria-live="polite" aria-atomic="true"></div><div id="metrics"></div><div id="charts"></div>
+ <button class="text-link" id="save-report"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#FileText"></use></svg> Export result (JSON)</button></section></div>
+ <div class="model-info"><div><h2>How it works</h2><ol id="reasoning"></ol><p>Headroom is measured after existing workloads. Every new Pod requests 500 mCPU and 768 MiB. Actual placement, extra quotas and readiness must be checked separately.</p>
+ <a class="text-link" href="https://kubernetes.io/docs/concepts/policy/resource-quotas/" target="_blank" rel="noopener noreferrer"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> Kubernetes · Resource quotas</a></div>
+ <aside class="source"><h3><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Run locally</h3>
+ <p>Unzip the project and open its folder. Use Node.js 18 or later to run the sample and its tests.</p>
+ <pre><code>node run.cjs incident.json
+node test.cjs</code></pre>
+ <a class="btn primary" href="labs/openshift-cutover.zip" download><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#FolderCode"></use></svg> Download code (.zip)</a>
+ <p class="fine">Offline simulation with sample data. No cloud credentials required.</p></aside></div><section class="walkthrough" id="walkthrough"><div class="section-heading"><h2>Project walkthrough<span>.</span></h2></div>
+ <div class="case-layout"><div class="case-notes"><h3>Why it matters</h3><p>A blue-green release keeps the existing version available while a second version starts. Both versions consume project quota during that overlap, even if only one receives public requests.</p>
+ <h3>Compare the presets</h3><p>Eight new replicas need 4,000 mCPU and 6,144 MiB. The first configuration admits only six new Pods. With 4,500 mCPU and 7,168 MiB available, all eight fit.</p><h3>What to verify</h3><p>Check the project quota and then the replacement Service endpoints. Send a test request to the new version and keep the previous Service intact while reviewing error rates.</p></div>
+ <aside class="case-sample"><div class="sample-box"><div class="sample-top"><span><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Example commands</span><button type="button" class="copy-code" aria-label="Copy example"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Copy"></use></svg> <span>Copy</span></button></div><pre><code>oc describe quota -n shop
+oc get endpointslices -n shop</code></pre><span class="copy-feedback" role="status"></span></div><p class="fine">Illustrative example. Use the paths, resource names and context from your own test environment.</p>
+ <h3>Explore the tools</h3><div class="chips"><a class="tool-link chip" href="tool-openshift.html" title="OpenShift guide" aria-label="Learn about OpenShift" data-label="OpenShift"><img src="tech/openshift.webp" width="130" height="130" alt=""><span>OpenShift</span></a><a class="tool-link chip" href="tool-kubernetes.html" title="Kubernetes guide" aria-label="Learn about Kubernetes" data-label="Kubernetes"><img src="tech/kubernetes.webp" width="130" height="130" alt=""><span>Kubernetes</span></a><a class="tool-link chip" href="tool-helm.html" title="Helm guide" aria-label="Learn about Helm" data-label="Helm"><img src="tech/helm.webp" width="130" height="130" alt=""><span>Helm</span></a></div></aside></div></section><div class="under-links"><a class="btn light" href="projects.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Layers"></use></svg> All projects</a><a class="next-project" href="openshift-canary.html"><span>Next project</span><strong>OpenShift canary releases</strong></a></div></section></main>
+<footer class="wrap footer"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a><p>© <span id="year">2026</span> Satya Narayan Maheshwari</p><a href="connect.html">Let’s connect</a></footer>
+</body></html>

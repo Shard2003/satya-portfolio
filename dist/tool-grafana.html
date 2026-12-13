@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafana guide | Satya Narayan Maheshwari</title>
+<meta name="description" content="Displays metrics, logs and traces together for investigation."><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icons/satya.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff" href="fonts/display.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/body.woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="guides.css">
+<script src="portfolio.js" defer></script>
+</head>
+<body class="page-tool-grafana"><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap nav-wrap"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a>
+<nav class="navigation" aria-label="Main" id="navigation"><a href="home.html">Home</a><a href="projects.html">Projects</a><a href="tools.html" aria-current="page">Tools</a><a href="experience.html">Experience</a><a href="training.html">Training</a><a href="certifications.html">Certifications</a></nav>
+<div class="nav-actions"><a class="btn dark connect" href="connect.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#MessageSquare"></use></svg> Let’s connect</a><button class="menu iconbutton" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Menu"></use></svg><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#X"></use></svg></button></div></div></header>
+<main id="main"><section class="guide-head"><div class="wrap guide-head-grid">
+ <div><div class="crumb"><a href="tools.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> All tools</a><span>/</span>Data & operations</div>
+ <h1 class="page-title">Grafana<span>.</span></h1><p class="deck">Displays metrics, logs and traces together for investigation.</p>
+ <div class="inline-actions"><a class="btn primary" href="slo-burn.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> Try the lab</a><a class="btn light" href="https://grafana.com/docs/grafana/latest/dashboards/" target="_blank" rel="noopener noreferrer"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> Official docs</a></div></div>
+ <div class="guide-graphic"><a class="icon-stage" href="#example" aria-label="See the Grafana example"><img src="tech/grafana.webp" width="130" height="130" alt="Grafana"></a><div class="mini-flow"><span>Data source</span><span>Query</span><span>Dashboard</span></div></div>
+ </div></section>
+ <section class="wrap guide-read"><div class="where">
+ <article><h2>What it does<span>.</span></h2><p>Grafana queries connected data sources and turns the results into panels. A shared dashboard can show traffic, errors and response time over the same period.</p></article>
+ <article><h2>Why it matters<span>.</span></h2><p>A chart is most useful when it helps answer a specific question. Comparing a change in latency with deployment timing and error rates helps a team decide which component to check next.</p></article></div>
+ <div class="case-layout example-layout" id="example"><div class="case-notes"><div class="eyebrow"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Practical example</div><h2>Compare slow requests across services</h2><p>Use a Prometheus data source and a classic request-duration histogram with a service label. This query estimates the 95th percentile for each service.</p></div>
+ <div class="guide-snippet"><div class="sample-box"><div class="sample-top"><span><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Panel query</span><button type="button" class="copy-code" aria-label="Copy example"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Copy"></use></svg> <span>Copy</span></button></div><pre><code>histogram_quantile(0.95,
+  sum by (le, service) (
+    rate(http_request_duration_seconds_bucket[5m])
+  )
+)</code></pre><span class="copy-feedback" role="status"></span></div></div>
+ <div class="check-note"><h3><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#CircleCheck"></use></svg> What to look for</h3><p>Set the unit to seconds. If only checkout slows down, compare its request rate, errors and release timing. A matching timestamp is a clue that still needs investigation.</p></div></div>
+ <div class="guide-next"><div><h2>Related projects<span>.</span></h2><div class="study-links"><a class="study-link " href="slo-burn.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> SLO burn-rate alerting</a><a class="study-link " href="hpa-spike.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> Kubernetes autoscaling under load</a><a class="study-link " href="edge-cache.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> NGINX cache under peak traffic</a></div></div>
+ <div><h2>Related tools<span>.</span></h2><div class="chips"><a class="tool-link chip" href="tool-prometheus.html" title="Prometheus guide" aria-label="Learn about Prometheus" data-label="Prometheus"><img src="tech/prometheus.webp" width="130" height="130" alt=""><span>Prometheus</span></a><a class="tool-link chip" href="tool-nginx.html" title="NGINX guide" aria-label="Learn about NGINX" data-label="NGINX"><img src="tech/nginx.webp" width="130" height="130" alt=""><span>NGINX</span></a><a class="tool-link chip" href="tool-postgresql.html" title="PostgreSQL guide" aria-label="Learn about PostgreSQL" data-label="PostgreSQL"><img src="tech/postgresql.webp" width="130" height="130" alt=""><span>PostgreSQL</span></a></div></div></div>
+ <div class="under-links"><a class="btn light" href="tools.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Layers"></use></svg> All tools</a><a class="btn light" href="projects.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#FolderCode"></use></svg> All projects</a></div></section></main>
+<footer class="wrap footer"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a><p>© <span id="year">2026</span> Satya Narayan Maheshwari</p><a href="connect.html">Let’s connect</a></footer>
+</body></html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NGINX guide | Satya Narayan Maheshwari</title>
+<meta name="description" content="Serves static files and forwards requests to backend applications."><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icons/satya.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff" href="fonts/display.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/body.woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="guides.css">
+<script src="portfolio.js" defer></script>
+</head>
+<body class="page-tool-nginx"><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap nav-wrap"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a>
+<nav class="navigation" aria-label="Main" id="navigation"><a href="home.html">Home</a><a href="projects.html">Projects</a><a href="tools.html" aria-current="page">Tools</a><a href="experience.html">Experience</a><a href="training.html">Training</a><a href="certifications.html">Certifications</a></nav>
+<div class="nav-actions"><a class="btn dark connect" href="connect.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#MessageSquare"></use></svg> Let’s connect</a><button class="menu iconbutton" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Menu"></use></svg><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#X"></use></svg></button></div></div></header>
+<main id="main"><section class="guide-head"><div class="wrap guide-head-grid">
+ <div><div class="crumb"><a href="tools.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> All tools</a><span>/</span>Data & operations</div>
+ <h1 class="page-title">NGINX<span>.</span></h1><p class="deck">Serves static files and forwards requests to backend applications.</p>
+ <div class="inline-actions"><a class="btn primary" href="edge-cache.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> Try the lab</a><a class="btn light" href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html" target="_blank" rel="noopener noreferrer"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> Official docs</a></div></div>
+ <div class="guide-graphic"><a class="icon-stage" href="#example" aria-label="See the NGINX example"><img src="tech/nginx.webp" width="130" height="130" alt="NGINX"></a><div class="mini-flow"><span>HTTP request</span><span>NGINX</span><span>Response</span></div></div>
+ </div></section>
+ <section class="wrap guide-read"><div class="where">
+ <article><h2>What it does<span>.</span></h2><p>NGINX can return a file directly or act as a reverse proxy. A reverse proxy receives the client request, selects an upstream service and returns its response.</p></article>
+ <article><h2>Why it matters<span>.</span></h2><p>A busy catalogue can repeatedly request the same public images. Serving static files or caching eligible public responses can reduce backend load while private requests continue to the application.</p></article></div>
+ <div class="case-layout example-layout" id="example"><div class="case-notes"><div class="eyebrow"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Practical example</div><h2>Check where a request fails</h2><p>For the local portfolio preview on port 8080, check the homepage and a stylesheet separately.</p></div>
+ <div class="guide-snippet"><div class="sample-box"><div class="sample-top"><span><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Command</span><button type="button" class="copy-code" aria-label="Copy example"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Copy"></use></svg> <span>Copy</span></button></div><pre><code>curl -I http://127.0.0.1:8080/
+curl -I http://127.0.0.1:8080/portfolio.css</code></pre><span class="copy-feedback" role="status"></span></div></div>
+ <div class="check-note"><h3><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#CircleCheck"></use></svg> What to look for</h3><p>Look for a successful status and a CSS content type on the second response. A homepage that loads without styles often means the file path or content type is wrong.</p></div></div>
+ <div class="guide-next"><div><h2>Related projects<span>.</span></h2><div class="study-links"><a class="study-link " href="edge-cache.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> NGINX cache under peak traffic</a><a class="study-link " href="retry-load.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> Retry storms in a Python service</a><a class="study-link " href="podquiz.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> PodQuiz</a></div></div>
+ <div><h2>Related tools<span>.</span></h2><div class="chips"><a class="tool-link chip" href="tool-kubernetes.html" title="Kubernetes guide" aria-label="Learn about Kubernetes" data-label="Kubernetes"><img src="tech/kubernetes.webp" width="130" height="130" alt=""><span>Kubernetes</span></a><a class="tool-link chip" href="tool-grafana.html" title="Grafana guide" aria-label="Learn about Grafana" data-label="Grafana"><img src="tech/grafana.webp" width="130" height="130" alt=""><span>Grafana</span></a><a class="tool-link chip" href="tool-docker.html" title="Docker guide" aria-label="Learn about Docker" data-label="Docker"><img src="tech/docker.webp" width="130" height="130" alt=""><span>Docker</span></a></div></div></div>
+ <div class="under-links"><a class="btn light" href="tools.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Layers"></use></svg> All tools</a><a class="btn light" href="projects.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#FolderCode"></use></svg> All projects</a></div></section></main>
+<footer class="wrap footer"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a><p>© <span id="year">2026</span> Satya Narayan Maheshwari</p><a href="connect.html">Let’s connect</a></footer>
+</body></html>

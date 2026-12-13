@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prometheus series growth | Satya Narayan Maheshwari</title>
+<meta name="description" content="See how an unbounded label can multiply monitoring costs even when request volume stays flat."><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icons/satya.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff" href="fonts/display.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/body.woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="guides.css">
+<script src="portfolio.js" defer></script>
+<script src="labs/metrics-cardinality.js" defer></script>
+<script src="simulator.js" defer></script>
+</head>
+<body class="page-metrics-cardinality"><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap nav-wrap"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a>
+<nav class="navigation" aria-label="Main" id="navigation"><a href="home.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="tools.html">Tools</a><a href="experience.html">Experience</a><a href="training.html">Training</a><a href="certifications.html">Certifications</a></nav>
+<div class="nav-actions"><a class="btn dark connect" href="connect.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#MessageSquare"></use></svg> Let’s connect</a><button class="menu iconbutton" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Menu"></use></svg><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#X"></use></svg></button></div></div></header>
+<main id="main"><section class="wrap project-detail"><div class="crumb"><a href="projects.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Layers"></use></svg> Projects</a><span>/</span>Interactive lab</div><div class="detail-title"><div><h1 class="page-title">Prometheus series growth<span>.</span></h1><p class="deck">A new metric is growing rapidly. Keep its active series below a budget of 50,000 and its incoming samples at or below 2,000 per second.</p></div><div class="flow-logos"><ul class="toolset"><li><a class="tool-link tool-name" href="tool-prometheus.html" title="Prometheus guide" aria-label="Learn about Prometheus" data-label="Prometheus"><img src="tech/prometheus.webp" width="130" height="130" alt=""><span>Prometheus</span></a></li><li><a class="tool-link tool-name" href="tool-grafana.html" title="Grafana guide" aria-label="Learn about Grafana" data-label="Grafana"><img src="tech/grafana.webp" width="130" height="130" alt=""><span>Grafana</span></a></li><li><a class="tool-link tool-name" href="tool-python.html" title="Python guide" aria-label="Learn about Python" data-label="Python"><img src="tech/python.webp" width="130" height="130" alt=""><span>Python</span></a></li></ul></div></div>
+ <div class="workbench"><section class="parameters"><div class="control-head"><h2>Scenario inputs</h2><button id="reset-model" aria-label="Reset inputs" title="Reset inputs" class="iconbutton"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#RotateCcw"></use></svg></button></div>
+ <div class="presets"><button aria-pressed="true" id="incident">Incident</button><button aria-pressed="false" id="recovery">Recovery</button></div>
+ <div class="control"><div class="slider-row"><label for="slide-targets">Scrape targets</label>
+  <input id="value-targets" type="number" required min="1" max="100" step="1" value="25" aria-label="Scrape targets exact value"></div>
+  <input type="range" min="1" max="100" step="1" value="25" id="slide-targets" data-name="targets"></div><div class="control"><div class="slider-row"><label for="slide-routes">Distinct path values</label>
+  <input id="value-routes" type="number" required min="10" max="2000" step="10" value="1000" aria-label="Distinct path values exact value"></div>
+  <input type="range" min="10" max="2000" step="10" value="1000" id="slide-routes" data-name="routes"></div><div class="control"><div class="slider-row"><label for="slide-states">Status values</label>
+  <input id="value-states" type="number" required min="1" max="10" step="1" value="4" aria-label="Status values exact value"></div>
+  <input type="range" min="1" max="10" step="1" value="4" id="slide-states" data-name="states"></div><div class="control"><div class="slider-row"><label for="slide-interval">Scrape interval · seconds</label>
+  <input id="value-interval" type="number" required min="5" max="120" step="5" value="15" aria-label="Scrape interval · seconds exact value"></div>
+  <input type="range" min="5" max="120" step="5" value="15" id="slide-interval" data-name="interval"></div><p id="input-error" role="alert" hidden></p></section>
+ <section class="dashboard" aria-label="Simulation output"><div class="flow-labels">Labels · Active series · Ingestion</div>
+ <div id="diagnosis" aria-live="polite" aria-atomic="true"></div><div id="metrics"></div><div id="charts"></div>
+ <button class="text-link" id="save-report"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#FileText"></use></svg> Export result (JSON)</button></section></div>
+ <div class="model-info"><div><h2>How it works</h2><ol id="reasoning"></ol><p>The example counts a single gauge. Every combination of label values occurs on every target. Histograms, replicas of the monitoring system and series churn are excluded.</p>
+ <a class="text-link" href="https://prometheus.io/docs/practices/naming/" target="_blank" rel="noopener noreferrer"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> Prometheus · Labels and cardinality</a></div>
+ <aside class="source"><h3><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Run locally</h3>
+ <p>Unzip the project and open its folder. Use Node.js 18 or later to run the sample and its tests.</p>
+ <pre><code>node run.cjs incident.json
+node test.cjs</code></pre>
+ <a class="btn primary" href="labs/metrics-cardinality.zip" download><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#FolderCode"></use></svg> Download code (.zip)</a>
+ <p class="fine">Offline simulation with sample data. No cloud credentials required.</p></aside></div><section class="walkthrough" id="walkthrough"><div class="section-heading"><h2>Project walkthrough<span>.</span></h2></div>
+ <div class="case-layout"><div class="case-notes"><h3>Why it matters</h3><p>A metric label containing the full request path creates a separate series for every distinct product ID. A new label can overwhelm a small monitoring system within minutes.</p>
+ <h3>Compare the presets</h3><p>Twenty-five targets, 1,000 paths and four status values produce 100,000 series. Grouping the paths into 40 templates reduces this to 4,000 at the same scrape interval.</p><h3>What to verify</h3><p>Check the number of series for that metric and make sure a dashboard can still isolate a failing endpoint. Keep individual request IDs in logs for investigation.</p></div>
+ <aside class="case-sample"><div class="sample-box"><div class="sample-top"><span><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> PromQL example</span><button type="button" class="copy-code" aria-label="Copy example"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Copy"></use></svg> <span>Copy</span></button></div><pre><code>count by (job) (http_requests_total)</code></pre><span class="copy-feedback" role="status"></span></div><p class="fine">Illustrative example. Use the paths, resource names and context from your own test environment.</p>
+ <h3>Explore the tools</h3><div class="chips"><a class="tool-link chip" href="tool-prometheus.html" title="Prometheus guide" aria-label="Learn about Prometheus" data-label="Prometheus"><img src="tech/prometheus.webp" width="130" height="130" alt=""><span>Prometheus</span></a><a class="tool-link chip" href="tool-grafana.html" title="Grafana guide" aria-label="Learn about Grafana" data-label="Grafana"><img src="tech/grafana.webp" width="130" height="130" alt=""><span>Grafana</span></a><a class="tool-link chip" href="tool-python.html" title="Python guide" aria-label="Learn about Python" data-label="Python"><img src="tech/python.webp" width="130" height="130" alt=""><span>Python</span></a></div></aside></div></section><div class="under-links"><a class="btn light" href="projects.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Layers"></use></svg> All projects</a><a class="next-project" href="aws-recovery.html"><span>Next project</span><strong>Multi-region recovery drill</strong></a></div></section></main>
+<footer class="wrap footer"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a><p>© <span id="year">2026</span> Satya Narayan Maheshwari</p><a href="connect.html">Let’s connect</a></footer>
+</body></html>

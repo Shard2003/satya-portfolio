@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rolling Linux updates with Ansible | Satya Narayan Maheshwari</title>
+<meta name="description" content="Choose a maintenance batch size that keeps enough hosts available and finishes before the change window closes."><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icons/satya.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff" href="fonts/display.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/body.woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="guides.css">
+<script src="portfolio.js" defer></script>
+<script src="labs/ansible-waves.js" defer></script>
+<script src="simulator.js" defer></script>
+</head>
+<body class="page-ansible-waves"><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap nav-wrap"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a>
+<nav class="navigation" aria-label="Main" id="navigation"><a href="home.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="tools.html">Tools</a><a href="experience.html">Experience</a><a href="training.html">Training</a><a href="certifications.html">Certifications</a></nav>
+<div class="nav-actions"><a class="btn dark connect" href="connect.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#MessageSquare"></use></svg> Let’s connect</a><button class="menu iconbutton" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Menu"></use></svg><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#X"></use></svg></button></div></div></header>
+<main id="main"><section class="wrap project-detail"><div class="crumb"><a href="projects.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Layers"></use></svg> Projects</a><span>/</span>Interactive lab</div><div class="detail-title"><div><h1 class="page-title">Rolling Linux updates with Ansible<span>.</span></h1><p class="deck">At least 80% of a web fleet must stay online during a 60-minute maintenance window. Choose how many hosts Ansible can update in each batch.</p></div><div class="flow-logos"><ul class="toolset"><li><a class="tool-link tool-name" href="tool-ansible.html" title="Ansible guide" aria-label="Learn about Ansible" data-label="Ansible"><img src="tech/ansible.webp" width="130" height="130" alt=""><span>Ansible</span></a></li><li><a class="tool-link tool-name" href="tool-linux.html" title="Linux guide" aria-label="Learn about Linux" data-label="Linux"><img src="tech/linux.webp" width="130" height="130" alt=""><span>Linux</span></a></li><li><a class="tool-link tool-name" href="tool-redhat.html" title="RHEL guide" aria-label="Learn about RHEL" data-label="RHEL"><img src="tech/redhat.webp" width="130" height="130" alt=""><span>RHEL</span></a></li></ul></div></div>
+ <div class="workbench"><section class="parameters"><div class="control-head"><h2>Scenario inputs</h2><button id="reset-model" aria-label="Reset inputs" title="Reset inputs" class="iconbutton"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#RotateCcw"></use></svg></button></div>
+ <div class="presets"><button aria-pressed="true" id="incident">Incident</button><button aria-pressed="false" id="recovery">Recovery</button></div>
+ <div class="control"><div class="slider-row"><label for="slide-hosts">Fleet size</label>
+  <input id="value-hosts" type="number" required min="5" max="200" step="5" value="40" aria-label="Fleet size exact value"></div>
+  <input type="range" min="5" max="200" step="5" value="40" id="slide-hosts" data-name="hosts"></div><div class="control"><div class="slider-row"><label for="slide-batch">Hosts per batch</label>
+  <input id="value-batch" type="number" required min="1" max="40" step="1" value="10" aria-label="Hosts per batch exact value"></div>
+  <input type="range" min="1" max="40" step="1" value="10" id="slide-batch" data-name="batch"></div><div class="control"><div class="slider-row"><label for="slide-minutes">Minutes per batch</label>
+  <input id="value-minutes" type="number" required min="1" max="30" step="1" value="9" aria-label="Minutes per batch exact value"></div>
+  <input type="range" min="1" max="30" step="1" value="9" id="slide-minutes" data-name="minutes"></div><p id="input-error" role="alert" hidden></p></section>
+ <section class="dashboard" aria-label="Simulation output"><div class="flow-labels">Host inventory · Serial batches · Health checks</div>
+ <div id="diagnosis" aria-live="polite" aria-atomic="true"></div><div id="metrics"></div><div id="charts"></div>
+ <button class="text-link" id="save-report"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#FileText"></use></svg> Export result (JSON)</button></section></div>
+ <div class="model-info"><div><h2>How it works</h2><ol id="reasoning"></ol><p>The duration includes draining, package updates, reboot and health checks. Batches run in sequence and take the same time. All hosts start healthy and return before the next batch.</p>
+ <a class="text-link" href="https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_strategies.html" target="_blank" rel="noopener noreferrer"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> Ansible · Serial batches</a></div>
+ <aside class="source"><h3><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Run locally</h3>
+ <p>Unzip the project and open its folder. Use Node.js 18 or later to run the sample and its tests.</p>
+ <pre><code>node run.cjs incident.json
+node test.cjs</code></pre>
+ <a class="btn primary" href="labs/ansible-waves.zip" download><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#FolderCode"></use></svg> Download code (.zip)</a>
+ <p class="fine">Offline simulation with sample data. No cloud credentials required.</p></aside></div><section class="walkthrough" id="walkthrough"><div class="section-heading"><h2>Project walkthrough<span>.</span></h2></div>
+ <div class="case-layout"><div class="case-notes"><h3>Why it matters</h3><p>A web fleet has two competing needs. Large patch batches finish quickly but may take too many servers out of rotation. Small batches preserve capacity but can exceed the maintenance window.</p>
+ <h3>Compare the presets</h3><p>Taking ten of forty hosts offline leaves thirty healthy, below the minimum of thirty-two. Eight hosts per batch leave exactly thirty-two available and finish in five nine-minute batches.</p><h3>What to verify</h3><p>Verify load balancer health after each batch and stop if any patched host fails to return. The next batch depends on the previous one being fully restored.</p></div>
+ <aside class="case-sample"><div class="sample-box"><div class="sample-top"><span><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Example command</span><button type="button" class="copy-code" aria-label="Copy example"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Copy"></use></svg> <span>Copy</span></button></div><pre><code>ansible-playbook -i inventory.ini patch.yml --list-hosts</code></pre><span class="copy-feedback" role="status"></span></div><p class="fine">Illustrative example. Use the paths, resource names and context from your own test environment.</p>
+ <h3>Explore the tools</h3><div class="chips"><a class="tool-link chip" href="tool-ansible.html" title="Ansible guide" aria-label="Learn about Ansible" data-label="Ansible"><img src="tech/ansible.webp" width="130" height="130" alt=""><span>Ansible</span></a><a class="tool-link chip" href="tool-linux.html" title="Linux guide" aria-label="Learn about Linux" data-label="Linux"><img src="tech/linux.webp" width="130" height="130" alt=""><span>Linux</span></a><a class="tool-link chip" href="tool-redhat.html" title="RHEL guide" aria-label="Learn about RHEL" data-label="RHEL"><img src="tech/redhat.webp" width="130" height="130" alt=""><span>RHEL</span></a></div></aside></div></section><div class="under-links"><a class="btn light" href="projects.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Layers"></use></svg> All projects</a><a class="next-project" href="slo-burn.html"><span>Next project</span><strong>SLO burn-rate alerting</strong></a></div></section></main>
+<footer class="wrap footer"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a><p>© <span id="year">2026</span> Satya Narayan Maheshwari</p><a href="connect.html">Let’s connect</a></footer>
+</body></html>

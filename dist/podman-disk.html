@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rootless Podman disk planning | Satya Narayan Maheshwari</title>
+<meta name="description" content="Plan a container update on a small host and keep the previous image available for rollback."><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icons/satya.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff" href="fonts/display.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/body.woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="guides.css">
+<script src="portfolio.js" defer></script>
+<script src="labs/podman-disk.js" defer></script>
+<script src="simulator.js" defer></script>
+</head>
+<body class="page-podman-disk"><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap nav-wrap"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a>
+<nav class="navigation" aria-label="Main" id="navigation"><a href="home.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="tools.html">Tools</a><a href="experience.html">Experience</a><a href="training.html">Training</a><a href="certifications.html">Certifications</a></nav>
+<div class="nav-actions"><a class="btn dark connect" href="connect.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#MessageSquare"></use></svg> Let’s connect</a><button class="menu iconbutton" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Menu"></use></svg><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#X"></use></svg></button></div></div></header>
+<main id="main"><section class="wrap project-detail"><div class="crumb"><a href="projects.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Layers"></use></svg> Projects</a><span>/</span>Interactive lab</div><div class="detail-title"><div><h1 class="page-title">Rootless Podman disk planning<span>.</span></h1><p class="deck">A rootless container host is nearly full. Estimate the extra space needed for new image layers, temporary files and a 2 GiB reserve.</p></div><div class="flow-logos"><ul class="toolset"><li><a class="tool-link tool-name" href="tool-podman.html" title="Podman guide" aria-label="Learn about Podman" data-label="Podman"><img src="tech/podman.webp" width="130" height="130" alt=""><span>Podman</span></a></li><li><a class="tool-link tool-name" href="tool-redhat.html" title="RHEL guide" aria-label="Learn about RHEL" data-label="RHEL"><img src="tech/redhat.webp" width="130" height="130" alt=""><span>RHEL</span></a></li><li><a class="tool-link tool-name" href="tool-bash.html" title="Bash guide" aria-label="Learn about Bash" data-label="Bash"><img src="tech/bash.webp" width="130" height="130" alt=""><span>Bash</span></a></li></ul></div></div>
+ <div class="workbench"><section class="parameters"><div class="control-head"><h2>Scenario inputs</h2><button id="reset-model" aria-label="Reset inputs" title="Reset inputs" class="iconbutton"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#RotateCcw"></use></svg></button></div>
+ <div class="presets"><button aria-pressed="true" id="incident">Incident</button><button aria-pressed="false" id="recovery">Recovery</button></div>
+ <div class="control"><div class="slider-row"><label for="slide-free">Free space · GiB</label>
+  <input id="value-free" type="number" required min="1" max="32" step="0.5" value="6" aria-label="Free space · GiB exact value"></div>
+  <input type="range" min="1" max="32" step="0.5" value="6" id="slide-free" data-name="free"></div><div class="control"><div class="slider-row"><label for="slide-image">Unpacked image · GiB</label>
+  <input id="value-image" type="number" required min="1" max="16" step="0.5" value="8" aria-label="Unpacked image · GiB exact value"></div>
+  <input type="range" min="1" max="16" step="0.5" value="8" id="slide-image" data-name="image"></div><div class="control"><div class="slider-row"><label for="slide-shared">Layers already present · %</label>
+  <input id="value-shared" type="number" required min="0" max="100" step="5" value="40" aria-label="Layers already present · % exact value"></div>
+  <input type="range" min="0" max="100" step="5" value="40" id="slide-shared" data-name="shared"></div><div class="control"><div class="slider-row"><label for="slide-scratch">Temporary space · GiB</label>
+  <input id="value-scratch" type="number" required min="0" max="8" step="0.5" value="1" aria-label="Temporary space · GiB exact value"></div>
+  <input type="range" min="0" max="8" step="0.5" value="1" id="slide-scratch" data-name="scratch"></div><p id="input-error" role="alert" hidden></p></section>
+ <section class="dashboard" aria-label="Simulation output"><div class="flow-labels">Image layers · Free disk · Rollback space</div>
+ <div id="diagnosis" aria-live="polite" aria-atomic="true"></div><div id="metrics"></div><div id="charts"></div>
+ <button class="text-link" id="save-report"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#FileText"></use></svg> Export result (JSON)</button></section></div>
+ <div class="model-info"><div><h2>How it works</h2><ol id="reasoning"></ol><p>Available disk is measured on the actual container storage filesystem after keeping the old image. Sizes are unpacked. Layers marked shared are already present, and no other process changes disk usage.</p>
+ <a class="text-link" href="https://docs.podman.io/en/latest/markdown/podman-system-df.1.html" target="_blank" rel="noopener noreferrer"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> Podman · Storage usage</a></div>
+ <aside class="source"><h3><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Run locally</h3>
+ <p>Unzip the project and open its folder. Use Node.js 18 or later to run the sample and its tests.</p>
+ <pre><code>node run.cjs incident.json
+node test.cjs</code></pre>
+ <a class="btn primary" href="labs/podman-disk.zip" download><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#FolderCode"></use></svg> Download code (.zip)</a>
+ <p class="fine">Offline simulation with sample data. No cloud credentials required.</p></aside></div><section class="walkthrough" id="walkthrough"><div class="section-heading"><h2>Project walkthrough<span>.</span></h2></div>
+ <div class="case-layout"><div class="case-notes"><h3>Why it matters</h3><p>A large image pull can fill the same filesystem that holds application data. Removing the known working image first can also take away the simplest rollback option.</p>
+ <h3>Compare the presets</h3><p>An 8 GiB image with 40% shared layers needs 4.8 GiB of new storage. Add 1 GiB of temporary files and a 2 GiB reserve. The update needs 7.8 GiB free, so 6 GiB falls short while 9 GiB fits.</p><h3>What to verify</h3><p>Run the checks as the service owner. Locate the image store and check its actual filesystem space. Test the new container before removing the previous image.</p></div>
+ <aside class="case-sample"><div class="sample-box"><div class="sample-top"><span><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Example commands</span><button type="button" class="copy-code" aria-label="Copy example"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Copy"></use></svg> <span>Copy</span></button></div><pre><code>podman info --format &quot;{{.Store.GraphRoot}}&quot;
+podman system df -v</code></pre><span class="copy-feedback" role="status"></span></div><p class="fine">Illustrative example. Use the paths, resource names and context from your own test environment.</p>
+ <h3>Explore the tools</h3><div class="chips"><a class="tool-link chip" href="tool-podman.html" title="Podman guide" aria-label="Learn about Podman" data-label="Podman"><img src="tech/podman.webp" width="130" height="130" alt=""><span>Podman</span></a><a class="tool-link chip" href="tool-redhat.html" title="RHEL guide" aria-label="Learn about RHEL" data-label="RHEL"><img src="tech/redhat.webp" width="130" height="130" alt=""><span>RHEL</span></a><a class="tool-link chip" href="tool-bash.html" title="Bash guide" aria-label="Learn about Bash" data-label="Bash"><img src="tech/bash.webp" width="130" height="130" alt=""><span>Bash</span></a></div></aside></div></section><div class="under-links"><a class="btn light" href="projects.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Layers"></use></svg> All projects</a><a class="next-project" href="kafka-scaling.html"><span>Next project</span><strong>Kafka backlog autoscaling</strong></a></div></section></main>
+<footer class="wrap footer"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a><p>© <span id="year">2026</span> Satya Narayan Maheshwari</p><a href="connect.html">Let’s connect</a></footer>
+</body></html>

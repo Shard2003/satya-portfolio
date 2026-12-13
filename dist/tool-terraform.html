@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terraform guide | Satya Narayan Maheshwari</title>
+<meta name="description" content="Describes cloud infrastructure as versioned configuration."><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icons/satya.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff" href="fonts/display.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/body.woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="guides.css">
+<script src="portfolio.js" defer></script>
+</head>
+<body class="page-tool-terraform"><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap nav-wrap"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a>
+<nav class="navigation" aria-label="Main" id="navigation"><a href="home.html">Home</a><a href="projects.html">Projects</a><a href="tools.html" aria-current="page">Tools</a><a href="experience.html">Experience</a><a href="training.html">Training</a><a href="certifications.html">Certifications</a></nav>
+<div class="nav-actions"><a class="btn dark connect" href="connect.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#MessageSquare"></use></svg> Let’s connect</a><button class="menu iconbutton" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Menu"></use></svg><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#X"></use></svg></button></div></div></header>
+<main id="main"><section class="guide-head"><div class="wrap guide-head-grid">
+ <div><div class="crumb"><a href="tools.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> All tools</a><span>/</span>Delivery & automation</div>
+ <h1 class="page-title">Terraform<span>.</span></h1><p class="deck">Describes cloud infrastructure as versioned configuration.</p>
+ <div class="inline-actions"><a class="btn primary" href="terraform-policy.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> Try the lab</a><a class="btn light" href="https://developer.hashicorp.com/terraform/cli/commands/plan" target="_blank" rel="noopener noreferrer"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#BookOpen"></use></svg> Official docs</a></div></div>
+ <div class="guide-graphic"><a class="icon-stage" href="#example" aria-label="See the Terraform example"><img src="tech/terraform.webp" width="130" height="130" alt="Terraform"></a><div class="mini-flow"><span>Configuration</span><span>Plan</span><span>Review</span></div></div>
+ </div></section>
+ <section class="wrap guide-read"><div class="where">
+ <article><h2>What it does<span>.</span></h2><p>Terraform reads configuration, uses providers to inspect resources and produces a plan. Its state relates the resources in the configuration to objects in the cloud.</p></article>
+ <article><h2>Why it matters<span>.</span></h2><p>An innocent change to a shared setting can replace a network or database. A plan gives the reviewer a chance to see that effect before applying anything.</p></article></div>
+ <div class="case-layout example-layout" id="example"><div class="case-notes"><div class="eyebrow"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Practical example</div><h2>Review a request for a larger server</h2><p>A pull request changes one instance size in staging. In an initialized workspace with the correct account selected, inspect the exact proposal.</p></div>
+ <div class="guide-snippet"><div class="sample-box"><div class="sample-top"><span><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Terminal"></use></svg> Command</span><button type="button" class="copy-code" aria-label="Copy example"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Copy"></use></svg> <span>Copy</span></button></div><pre><code>terraform plan -out=tfplan
+terraform show tfplan</code></pre><span class="copy-feedback" role="status"></span></div></div>
+ <div class="check-note"><h3><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#CircleCheck"></use></svg> What to look for</h3><p>Compare the resource addresses with the request. An unexpected replacement deserves a review of dependencies and inputs. Treat saved plans as sensitive files and keep them out of source control.</p></div></div>
+ <div class="guide-next"><div><h2>Related projects<span>.</span></h2><div class="study-links"><a class="study-link " href="terraform-policy.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> Terraform plan review</a><a class="study-link " href="eks-zone-loss.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> EKS zone failure planner</a><a class="study-link " href="aws-recovery.html"><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Play"></use></svg> Multi-region recovery drill</a></div></div>
+ <div><h2>Related tools<span>.</span></h2><div class="chips"><a class="tool-link chip" href="tool-aws.html" title="AWS guide" aria-label="Learn about AWS" data-label="AWS"><img src="tech/aws.webp" width="130" height="130" alt=""><span>AWS</span></a><a class="tool-link chip" href="tool-githubactions.html" title="GitHub Actions guide" aria-label="Learn about GitHub Actions" data-label="GitHub Actions"><img src="tech/githubactions.webp" width="130" height="130" alt=""><span>GitHub Actions</span></a><a class="tool-link chip" href="tool-git.html" title="Git guide" aria-label="Learn about Git" data-label="Git"><img src="tech/git.webp" width="130" height="130" alt=""><span>Git</span></a></div></div></div>
+ <div class="under-links"><a class="btn light" href="tools.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#Layers"></use></svg> All tools</a><a class="btn light" href="projects.html" ><svg class="ui" aria-hidden="true"><use href="icons/ui.svg#FolderCode"></use></svg> All projects</a></div></section></main>
+<footer class="wrap footer"><a class="brand" href="./" aria-label="Satya, portfolio"><img src="icons/satya.svg" width="35" height="37" alt="">Satya<span>.</span></a><p>© <span id="year">2026</span> Satya Narayan Maheshwari</p><a href="connect.html">Let’s connect</a></footer>
+</body></html>
